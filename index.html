@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 4: Forces, Esforços i Estructures | Tecnoxènia</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --secondary: #f59e0b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        header .badge {
+            background: var(--secondary);
+            color: var(--primary);
+            font-weight: 800;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--accent);
+            background-color: #f1f5f9;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Sections */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            color: var(--accent-hover);
+            font-size: 1.25rem;
+            margin: 1.25rem 0 0.75rem;
+        }
+
+        .highlight-box {
+            background: #e0f2fe;
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .effort-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            background: #fafafa;
+            transition: transform 0.2s;
+        }
+
+        .effort-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .effort-card .keyword {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Interactive Simulator */
+        .sim-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .sim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        select, input[type="number"] {
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #94a3b8;
+            font-size: 1rem;
+        }
+
+        button.action-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button.action-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        canvas {
+            background: white;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 600px;
+            height: 220px;
+            display: block;
+            margin: 1rem auto;
+        }
+
+        /* Accordion for Exercises */
+        details {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        details[open] summary {
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
+        /* Quiz Styles */
+        .quiz-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quiz-options label {
+            display: block;
+            padding: 0.5rem;
+            margin: 0.3rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .quiz-options label:hover {
+            background: #f1f5f9;
+        }
+
+        .result-banner {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="badge">Tecnoxènia · Tecnologia 2n ESO</span>
+    <h1>Tema 4: Forces, Esforços i Estructures</h1>
+    <p>Estudi dels vectors força, els tipus d'esforços mecànics i els principis de disseny d'estructures resistents, estables i rígides.</p>
+</header>
+
+<nav class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('forces', this)">1. Les Forces</button>
+    <button class="tab-btn" onclick="openTab('esforcos', this)">2. Els Esforços</button>
+    <button class="tab-btn" onclick="openTab('estructures', this)">3. Estructures i Elements</button>
+    <button class="tab-btn" onclick="openTab('exercicis', this)">4. Fitxes i Projecte</button>
+    <button class="tab-btn" onclick="openTab('autoavaluacio', this)">5. Test Tipus Examen</button>
+</nav>
+
+<main>
+
+    <!-- SECCIÓ 1: FORCES -->
+    <section id="forces" class="tab-content active">
+        <div class="card">
+            <h2>1. Què és una força?</h2>
+            <p>Una <strong>força</strong> és tota acció capaç de produir una <strong>deformació</strong> en un cos o modificar-ne l’estat de <strong>repòs o de moviment</strong>. La seva unitat al Sistema Internacional és el <strong>Newton [N]</strong>.</p>
+            
+            <div class="highlight-box">
+                <strong>Recorda:</strong> Les forces no es poden veure, però en notem els efectes. Poden actuar per <strong>contacte</strong> (empènyer una caixa) o a <strong>distància</strong> (força gravitatòria o magnètica). Per mesurar-les utilitzem el <strong>dinamòmetre</strong>, basat en l'estirament proporcional d'una molla.
+            </div>
+
+            <h3>1.1 Elements d'un Vector Força</h3>
+            <p>Les forces es representen gràficament mitjançant fletxes anomenades <strong>vectors</strong>, definides per 4 característiques:</p>
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div class="effort-card">
+                    <strong>1. Punt d'aplicació:</strong> Punt exacte on s'aplica la força (origen de la fletxa).
+                </div>
+                <div class="effort-card">
+                    <strong>2. Direcció:</strong> Línia recta imaginària per on actua (horitzontal, vertical o inclinada).
+                </div>
+                <div class="effort-card">
+                    <strong>3. Sentit:</strong> Cap on apunta la punta de la fletxa (dreta/esquerra, amunt/avall).
+                </div>
+                <div class="effort-card">
+                    <strong>4. Mòdul o intensitat:</strong> Valor numèric en Newtons (N). Es dibuixa proporcional a una escala (ex: 1 quadre = 10 N).
+                </div>
+            </div>
+
+            <h3>1.2 Càlcul de la Força Resultant ($F_R$)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cas</th>
+                        <th>Operació</th>
+                        <th>Exemple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Mateixa direcció i mateix sentit</strong></td>
+                        <td>Se sumen: $F_R = F_1 + F_2$</td>
+                        <td>Dues persones empenyen un armari cap a la dreta (30 N + 40 N = 70 N cap a la dreta).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mateixa direcció i sentit contrari</strong></td>
+                        <td>Es resten: $F_R = F_{gran} - F_{petita}$</td>
+                        <td>Joc de la corda: 60 N esquerra i 20 N dreta $\rightarrow$ $F_R = 40\text{ N}$ cap a l'esquerra.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Forces en equilibri</strong></td>
+                        <td>Es cancel·len: $F_R = 0\text{ N}$</td>
+                        <td>Làmpada penjada: Pes 30 N avall i tensió 30 N amunt $\rightarrow$ Repòs.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Forces perpendiculars ($90^\circ$)</strong></td>
+                        <td>Regla del paral·lelogram / Pitàgores: $F_R = \sqrt{F_1^2 + F_2^2}$</td>
+                        <td>Barca amb motor (30 N est) i corrent (40 N nord) $\rightarrow$ $F_R = \sqrt{30^2+40^2} = 50\text{ N}$ nord-est.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- SIMULADOR INTERACTIU DE VECTORS -->
+            <h3>Simulador de Vectors Força</h3>
+            <div class="sim-box">
+                <div class="sim-controls">
+                    <label>Cas:
+                        <select id="simCase" onchange="drawVectors()">
+                            <option value="same">Mateix sentit (30 N + 40 N)</option>
+                            <option value="opp">Sentit contrari (60 N esq. vs 20 N dret.)</option>
+                            <option value="eq">Equilibri (30 N avall vs 30 N amunt)</option>
+                            <option value="perp">Perpendiculars (30 N dret. + 40 N amunt)</option>
+                        </select>
+                    </label>
+                </div>
+                <canvas id="vectorCanvas" width="600" height="220"></canvas>
+                <p id="simResult" style="text-align:center; font-weight:bold; color: var(--primary);"></p>
+            </div>
+
+            <h3>1.3 Les Lleis de Newton</h3>
+            <ul>
+                <li><strong>1a Llei (Inèrcia):</strong> Tot cos manté el seu estat de repòs o moviment rectilini uniforme si no hi actua cap força externa (ex: quan un tren frena de cop, el cos tendeix a seguir endavant).</li>
+                <li><strong>2a Llei (Dinàmica):</strong> L'acceleració d'un cos és proporcional a la força aplicada ($F = m \cdot a$).</li>
+                <li><strong>3a Llei (Acció i Reacció):</strong> A tota força d'acció s'hi oposa una força de reacció igual i de sentit contrari.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECCIÓ 2: ESFORÇOS -->
+    <section id="esforcos" class="tab-content">
+        <div class="card">
+            <h2>2. Càrregues i Esforços Mecànics</h2>
+            <p>Les <strong>càrregues</strong> són les forces externes que actuen sobre una estructura (pes propi, vehicles, persones, neu, vent, pressió de l'aigua). Quan s'aplica una càrrega, apareixen a l'interior de les peces unes forces de resistència interna anomenades <strong>esforços</strong> ($\sigma = F / A_0$).</p>
+
+            <h3>Els 5 Tipus d'Esforços Principals</h3>
+            <div class="grid-3">
+                <div class="effort-card">
+                    <span class="keyword">Paraula clau: ESTIRAR</span>
+                    <h3>1. Tracció</h3>
+                    <p>Dues forces oposades tendeixen a <strong>estirar o allargar</strong> l'element.</p>
+                    <p><em>Exemples:</em> Cables d'un pont penjant, cadenes d'un gronxador, goma elàstica, tirants d'una tenda de campanya.</p>
+                </div>
+
+                <div class="effort-card">
+                    <span class="keyword">Paraula clau: AIXAFAR</span>
+                    <h3>2. Compressió</h3>
+                    <p>Dues forces oposades empenyen el cos tendint a <strong>aixafar-lo o escurçar-lo</strong>.</p>
+                    <p><em>Exemples:</em> Pilars i columnes d'un edifici, potes d'una cadira, sabates en trepitjar. (Si la peça és molt llarga i prima pot patir <strong>vinclament</strong>).</p>
+                </div>
+
+                <div class="effort-card">
+                    <span class="keyword">Paraula clau: CORBAR / DOBLEGAR</span>
+                    <h3>3. Flexió</h3>
+                    <p>Forces aplicades perpendicularment a l'eix longitudinal que tendeixen a <strong>doblegar</strong> la peça.</p>
+                    <p><em>Exemples:</em> Bigues, prestatges amb llibres, trampolí de piscina, canya de pescar.</p>
+                </div>
+
+                <div class="effort-card">
+                    <span class="keyword">Paraula clau: RETORÇAR</span>
+                    <h3>4. Torsió</h3>
+                    <p>Dues forces en sentits oposats tendeixen a <strong>girar o retorçar</strong> l'objecte.</p>
+                    <p><em>Exemples:</em> Eix d'un tornavís en collar un cargol, volant d'un cotxe, escórrer un drap mullat.</p>
+                </div>
+
+                <div class="effort-card">
+                    <span class="keyword">Paraula clau: TALLAR</span>
+                    <h3>5. Cisallament o Tall</h3>
+                    <p>Dues forces oposades aplicades molt juntes intenten <strong>tallar o seccionar</strong> la peça.</p>
+                    <p><em>Exemples:</em> Tisores tallant paper, cisalla tallant un cable, guillotina, punts de suport d'una biga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓ 3: ESTRUCTURES -->
+    <section id="estructures" class="tab-content">
+        <div class="card">
+            <h2>3. Condicions d'una Estructura</h2>
+            <p>Una <strong>estructura</strong> és un conjunt d'elements units entre si capaços de suportar càrregues sense trencar-se ni deformar-se. Ha de complir <strong>3 condicions bàsiques</strong>:</p>
+            
+            <div class="grid-3">
+                <div class="effort-card">
+                    <h3>1. Resistència</h3>
+                    <p>Capacitat de suportar els esforços sense trencar-se. Depèn del <strong>material</strong> (acer, formigó, fusta) i de la <strong>forma o perfil</strong> de les peces.</p>
+                    <ul>
+                        <li><strong>Perfils buits (tubs):</strong> Ideals per a compressió.</li>
+                        <li><strong>Perfils en I, doble T o U:</strong> Òptims per a flexió (allunyen el material del centre).</li>
+                    </ul>
+                </div>
+
+                <div class="effort-card">
+                    <h3>2. Estabilitat</h3>
+                    <p>Capacitat de mantenir-se dreta sense bolcar. S'aconsegueix fent que la vertical del <strong>centre de gravetat (cdg)</strong> caigui dins la base de sustentació:</p>
+                    <ul>
+                        <li>Ampliant la base.</li>
+                        <li>Baixant el cdg (afegint llast o pes a la base).</li>
+                        <li>Encastant la base a terra o posant <strong>tirants</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="effort-card">
+                    <h3>3. Rigidesa</h3>
+                    <p>Capacitat de no deformar-se quan rep una força. La tècnica fonamental és la <strong>triangulació</strong>, ja que el triangle és l'únic polígon indeformable. Les barres diagonals s'anomenen <strong>riostres</strong>.</p>
+                </div>
+            </div>
+
+            <h3>3.1 Elements Resistents i Tipus d'Unions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Funció principal</th>
+                        <th>Esforç habitual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fonaments / Sabates</strong></td>
+                        <td>Blocs de formigó enterrats que reparteixen el pes al terreny.</td>
+                        <td>Compressió</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pilars i Columnes</strong></td>
+                        <td>Elements verticals que suporten el pes superior.</td>
+                        <td>Compressió</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bigues i Biguetes</strong></td>
+                        <td>Elements horitzontals que suporten forjats i cobertes.</td>
+                        <td>Flexió</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tirants</strong></td>
+                        <td>Cables o barres d'acer que estabilitzen i subjecten.</td>
+                        <td>Tracció</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Riostres / Encavallades</strong></td>
+                        <td>Barres diagonals que triangulen una estructura (cerches).</td>
+                        <td>Tracció o Compressió</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Esquadres i Carteles</strong></td>
+                        <td>Peces de reforç en unions soldades o cargolades.</td>
+                        <td>Reforç d'unió</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <strong>Tipus d'unions:</strong> <strong>Rígides</strong> (soldadura o formigó; no permeten gir), <strong>Articulades</strong> (permeten gir i eviten flexions als nusos; molt usades en estructures triangulades) i <strong>Recolzades</strong> (permeten dilatacions tèrmiques).
+            </div>
+
+            <h3>3.2 Tipus de Ponts</h3>
+            <ul>
+                <li><strong>Ponts de bigues / formigó sobre pilars:</strong> Tauler recolzat directament sobre pilars.</li>
+                <li><strong>Ponts d'arc (pedra, formigó o acer):</strong> L'arc treballa principalment a compressió desviant les càrregues als extrems.</li>
+                <li><strong>Ponts penjants (ex: Golden Gate):</strong> Dos grans cables principals sostenen cables secundaris verticals dels quals penja el tauler (treballen a tracció).</li>
+                <li><strong>Ponts atirantats (ex: Viaducte de Millau):</strong> El tauler se subjecta mitjançant tirants rectes directament a una o més torres centrals.</li>
+                <li><strong>Ponts llevadissos:</strong> Disposen de mecanismes per elevar o retirar un tram per al pas de vaixells.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECCIÓ 4: EXERCICIS I PROJECTE -->
+    <section id="exercicis" class="tab-content">
+        <div class="card">
+            <h2>4. Exercicis Resolts de la Fitxa (Vectors i Esforços)</h2>
+            <p>Consulta els enunciats treballats a classe i comprova la teva resolució desplegant cada apartat:</p>
+
+            <details>
+                <summary>Exercici 1: Càlcul de massa i pes</summary>
+                <p><strong>Enunciat:</strong> Explica la diferència entre massa i pes. Calcula la massa d'un cos que pesa 250 N ($g \approx 9,8\text{ m/s}^2$ o $10\text{ m/s}^2$).</p>
+                <p><strong>Solució:</strong> La <em>massa</em> és la quantitat de matèria d'un cos (en kg) i és constant; el <em>pes</em> és la força amb què la gravetat atreu aquesta massa (en N).<br>
+                $P = m \cdot g \Rightarrow m = \frac{250\text{ N}}{9,8\text{ m/s}^2} = \mathbf{25,51\text{ kg}}$ (o $25\text{ kg}$ prenent $g = 10$).</p>
+            </details>
+
+            <details>
+                <summary>Exercici 2: Taula d'elements d'un vector (Escala: 1 quadre = 5 N)</summary>
+                <ul>
+                    <li><strong>$F_A$:</strong> Horitzontal, dreta, 25 N $\rightarrow$ <strong>5 quadres</strong> ($25 \div 5$).</li>
+                    <li><strong>$F_B$:</strong> Vertical, avall, 4 quadres $\rightarrow$ <strong>20 N</strong> ($4 \times 5$).</li>
+                    <li><strong>$F_C$:</strong> Horitzontal, esquerra, 35 N $\rightarrow$ <strong>7 quadres</strong> ($35 \div 5$).</li>
+                    <li><strong>$F_D$:</strong> Inclinada $45^\circ$, amunt i dreta, 3 diagonals $\rightarrow$ <strong>15 N</strong> ($3 \times 5$).</li>
+                </ul>
+            </details>
+
+            <details>
+                <summary>Exercici 3: Anàlisi d'un gronxador (Identificació d'esforços)</summary>
+                <p>En un gronxador de fusta amb cadenes:</p>
+                <ul>
+                    <li><strong>1. Travesser horitzontal superior:</strong> Treballa a <strong>Flexió</strong>.</li>
+                    <li><strong>2. Cadenes que subjecten el seient:</strong> Treballen a <strong>Tracció</strong>.</li>
+                    <li><strong>3. Seient on seu la persona:</strong> Treballa a <strong>Flexió</strong>.</li>
+                    <li><strong>4. Potes laterals inclinades:</strong> Treballen a <strong>Compressió</strong>.</li>
+                </ul>
+            </details>
+
+            <details>
+                <summary>Exercici 4: Disseny de bigues i resistència a la flexió</summary>
+                <p><strong>Pregunta:</strong> Tenim dues bigues de fusta del mateix gruix, una col·locada de cantell (20 cm d'alçada) i l'altra plana (8 cm d'alçada). Quina suporta millor la flexió?</p>
+                <p><strong>Solució:</strong> La biga de <strong>20 cm d'alçada (de cantell)</strong>. Com més allunyat estigui el material de l'eix neutre central en la direcció de la força, molta més resistència a la flexió ofereix el perfil.</p>
+            </details>
+
+            <div class="warning-box">
+                <h3>Guió de la Memòria del Projecte: Estructura de Tubs de Paper</h3>
+                <p>Per redactar la memòria tècnica de la teva estructura (capaç de suportar mínim 8 kg - 15 kg):</p>
+                <ol style="margin-left: 1.5rem;">
+                    <li><strong>Títol i Índex</strong></li>
+                    <li><strong>Objectiu del projecte:</strong> Dissenyar i construir una estructura lleugera amb tubs de paper enrotllat que suporti un mínim de 8 kg aplicant conceptes de resistència, estabilitat i rigidesa.</li>
+                    <li><strong>Procés de fabricació i resultat final:</strong> Explica com has format els tubs (compressió), com has triangulat amb riostres (rigidesa) i afegeix fotografia de la prova de càrrega.</li>
+                    <li><strong>Anàlisi d'esforços i millores:</strong> Indica quins esforços pateix la base (compressió), el tauler superior (flexió) i les diagonals (tracció/compressió).</li>
+                    <li><strong>Conclusions personals i tècniques.</strong></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓ 5: AUTOAVALUACIÓ -->
+    <section id="autoavaluacio" class="tab-content">
+        <div class="card">
+            <h2>5. Test d'Autoavaluació (Model Examen E2C)</h2>
+            <p>Respon les preguntes següents i comprova la teva nota a l'instant.</p>
+
+            <form id="quizForm">
+                <div class="quiz-item">
+                    <p><strong>1. Si circules amb tren i frena bruscament, cap on es desplaça una persona que no estigui agafada?</strong></p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="a"> Endarrere</label>
+                        <label><input type="radio" name="q1" value="b"> Endavant (per la 1a Llei de Newton o inèrcia)</label>
+                        <label><input type="radio" name="q1" value="c"> No es mourà</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item">
+                    <p><strong>2. Quina és la unitat de mesura de les forces al Sistema Internacional?</strong></p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="a"> Quilograms (kg)</label>
+                        <label><input type="radio" name="q2" value="b"> Newtons (N)</label>
+                        <label><input type="radio" name="q2" value="c"> Joules (J)</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item">
+                    <p><strong>3. A quin esforç està sotmès el cable d'una bombeta que penja del sostre?</strong></p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="a"> Compressió</label>
+                        <label><input type="radio" name="q3" value="b"> Tracció</label>
+                        <label><input type="radio" name="q3" value="c"> Torsió</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item">
+                    <p><strong>4. Quina d'aquestes opcions fa que una estructura sigui MÉS ESTABLE?</strong></p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="a"> Fer-la molt alta i amb poca base</label>
+                        <label><input type="radio" name="q4" value="b"> Clavar-la a terra, eixamplar la base i subjectar-la amb tirants</label>
+                        <label><input type="radio" name="q4" value="c"> Pujar el centre de gravetat al punt més alt</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item">
+                    <p><strong>5. Quin polígon és l'únic indeformable i s'utilitza per donar rigidesa a les estructures?</strong></p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="a"> El quadrat</label>
+                        <label><input type="radio" name="q5" value="b"> El triangle (triangulació)</label>
+                        <label><input type="radio" name="q5" value="c"> El pentàgon</label>
+                    </div>
+                </div>
+
+                <div class="quiz-item">
+                    <p><strong>6. Si una peça sobresurt d'un suport i l'intentem tallar o seccionar per la vora, quin esforç apareix?</strong></p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q6" value="a"> Cisallament o tall</label>
+                        <label><input type="radio" name="q6" value="b"> Flexió</label>
+                        <label><input type="radio" name="q6" value="c"> Vinclament</label>
+                    </div>
+                </div>
+
+                <button type="button" class="action-btn" onclick="checkQuiz()">Corregir Test</button>
+            </form>
+
+            <div id="quizResult" class="result-banner"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>Tecnoxènia</strong> · Recursos de Tecnologia per a ESO · Tema 4: Forces, Esforços i Estructures</p>
+</footer>
+
+<script>
+    // Navegació per pestanyes
+    function openTab(tabId, btnElement) {
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(c => c.classList.remove('active'));
+
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        btnElement.classList.add('active');
+
+        if(tabId === 'forces') drawVectors();
+    }
+
+    // Dibuix de vectors al Canvas
+    function drawArrow(ctx, fromx, fromy, tox, toy, color, label) {
+        const headlen = 10;
+        const dx = tox - fromx;
+        const dy = toy - fromy;
+        const angle = Math.atan2(dy, dx);
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 3;
+
+        ctx.beginPath();
+        ctx.moveTo(fromx, fromy);
+        ctx.lineTo(tox, toy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(tox, toy);
+        ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 6), toy - headlen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(label, tox + 6, toy - 6);
+    }
+
+    function drawVectors() {
+        const canvas = document.getElementById('vectorCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const mode = document.getElementById('simCase').value;
+        const resText = document.getElementById('simResult');
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Quadrícula de fons (1 quadre = 20px = 10N)
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= canvas.width; x += 20) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y <= canvas.height; y += 20) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+
+        const ox = 260, oy = 120;
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(ox, oy, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText("O", ox - 15, oy + 15);
+
+        if (mode === 'same') {
+            drawArrow(ctx, ox, oy - 6, ox + 60, oy - 6, "#ef4444", "F1=30N");
+            drawArrow(ctx, ox, oy + 6, ox + 80, oy + 6, "#3b82f6", "F2=40N");
+            drawArrow(ctx, ox, oy + 28, ox + 140, oy + 28, "#10b981", "FR = 70N (Dreta)");
+            resText.textContent = "Operació: 30 N + 40 N = 70 N | Sentit: Cap a la dreta (7 quadres)";
+        } else if (mode === 'opp') {
+            drawArrow(ctx, ox, oy - 6, ox - 120, oy - 6, "#10b981", "F1=60N");
+            drawArrow(ctx, ox, oy - 6, ox + 40, oy - 6, "#f59e0b", "F2=20N");
+            drawArrow(ctx, ox, oy + 22, ox - 80, oy + 22, "#0f172a", "FR = 40N (Esquerra)");
+            resText.textContent = "Operació: 60 N - 20 N = 40 N | Sentit: Cap a l'esquerra (4 quadres)";
+        } else if (mode === 'eq') {
+            drawArrow(ctx, ox, oy, ox, oy + 60, "#ef4444", "Pes = 30N");
+            drawArrow(ctx, ox, oy, ox, oy - 60, "#3b82f6", "Tensió = 30N");
+            resText.textContent = "Operació: 30 N - 30 N = 0 N | Estat del cos: En equilibri (repòs)";
+        } else if (mode === 'perp') {
+            drawArrow(ctx, ox, oy, ox + 60, oy, "#ef4444", "F1=30N");
+            drawArrow(ctx, ox, oy, ox, oy - 80, "#3b82f6", "F2=40N");
+            // Línies discontínues
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = "#94a3b8";
+            ctx.beginPath();
+            ctx.moveTo(ox + 60, oy); ctx.lineTo(ox + 60, oy - 80);
+            ctx.moveTo(ox, oy - 80); ctx.lineTo(ox + 60, oy - 80);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            drawArrow(ctx, ox, oy, ox + 60, oy - 80, "#10b981", "FR = 50N");
+            resText.textContent = "Diagonal = 5 quadres | Mòdul FR = √(30² + 40²) = 50 N (Nord-est)";
+        }
+    }
+
+    // Correcció del Test
+    function checkQuiz() {
+        const answers = { q1: 'b', q2: 'b', q3: 'b', q4: 'b', q5: 'b', q6: 'a' };
+        let score = 0;
+        const total = 6;
+
+        for (let q in answers) {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            if (selected && selected.value === answers[q]) {
+                score++;
+            }
+        }
+
+        const banner = document.getElementById('quizResult');
+        banner.style.display = 'block';
+        const nota = ((score / total) * 10).toFixed(1);
+
+        if (score >= 4) {
+            banner.style.backgroundColor = '#d1fae5';
+            banner.style.color = '#065f46';
+            banner.textContent = `Molt bé! Has encertat ${score} de ${total} preguntes (Nota: ${nota} / 10).`;
+        } else {
+            banner.style.backgroundColor = '#fee2e2';
+            banner.style.color = '#991b1b';
+            banner.textContent = `Has encertat ${score} de ${total} preguntes (Nota: ${nota} / 10). Repassa la teoria i torna-ho a intentar!`;
+        }
+    }
+
+    // Inicialitzar canvas en carregar
+    window.onload = drawVectors;
+</script>
+
+</body>
+</html>
