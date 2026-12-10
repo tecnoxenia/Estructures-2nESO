@@ -22,6 +22,10 @@
             --hint-bg: #fef3c7;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -94,27 +98,20 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
 
-        nav.tabs button {
-            background: none;
-            border: none;
-            padding: 1rem 1.4rem;
+        nav.tabs a {
+            text-decoration: none;
+            padding: 0.95rem 1.4rem;
             font-size: 1rem;
             font-weight: 700;
             color: var(--text-muted);
-            cursor: pointer;
             border-bottom: 4px solid transparent;
             transition: all 0.2s;
         }
 
-        nav.tabs button:hover {
+        nav.tabs a:hover {
             color: var(--accent);
-            background: #f8fafc;
-        }
-
-        nav.tabs button.active {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
             background: #f0f9ff;
+            border-bottom-color: var(--accent);
         }
 
         main {
@@ -123,29 +120,26 @@
             padding: 0 1.25rem;
         }
 
-        .section-panel {
-            display: none;
-        }
-
-        .section-panel.active {
-            display: block;
+        section {
+            scroll-margin-top: 70px;
+            margin-bottom: 2.5rem;
         }
 
         .card {
             background: var(--bg-card);
             border-radius: 10px;
             padding: 1.75rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
             border: 1px solid var(--border);
             box-shadow: 0 2px 5px rgba(0,0,0,0.04);
         }
 
         h2 {
             color: var(--primary);
-            font-size: 1.55rem;
+            font-size: 1.6rem;
             margin-bottom: 1rem;
             padding-bottom: 0.4rem;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 3px solid var(--accent);
         }
 
         h3 {
@@ -332,7 +326,6 @@
             border-left: 5px solid var(--secondary);
             border-radius: 8px;
             padding: 1.4rem;
-            margin-top: 1.5rem;
         }
 
         .practice-title {
@@ -449,15 +442,15 @@
     </header>
 
     <nav class="tabs">
-        <button id="btn-bloc1" class="tab-btn active" onclick="showTab('bloc1')">1. Les Forces i Vectors</button>
-        <button id="btn-bloc2" class="tab-btn" onclick="showTab('bloc2')">2. Els Esforços Mecànics</button>
-        <button id="btn-bloc3" class="tab-btn" onclick="showTab('bloc3')">3. Estructures i Elements</button>
+        <a href="#bloc1">1. Les Forces i Vectors</a>
+        <a href="#bloc2">2. Els Esforços Mecànics</a>
+        <a href="#bloc3">3. Estructures i Elements</a>
     </nav>
 
     <main>
 
         <!-- BLOC 1 -->
-        <section id="bloc1" class="section-panel active">
+        <section id="bloc1">
             <div class="card">
                 <h2>1. Què és una força?</h2>
                 <p>Una <strong>força</strong> és qualsevol acció capaç de produir una <strong>deformació</strong> en un cos o modificar-ne l’estat de <strong>repòs o de moviment</strong>. Al Sistema Internacional es mesura en <strong>Newtons (N)</strong> mitjançant un <strong>dinamòmetre</strong>.</p>
@@ -526,9 +519,9 @@
                             <div class="control-group">
                                 <label style="color:#dc2626;">Força 1 (F<sub>1</sub> - Vermella):</label>
                                 <div class="control-row">
-                                    <input type="number" id="f1Val" value="30" min="0" max="80" step="10" oninput="updateVectorLab()" onchange="updateVectorLab()">
+                                    <input type="number" id="f1Val" value="30" min="0" max="80" step="10">
                                     <span>N</span>
-                                    <select id="f1Dir" onchange="updateVectorLab()">
+                                    <select id="f1Dir">
                                         <option value="right">Horitzontal → Dreta</option>
                                         <option value="left">Horitzontal ← Esquerra</option>
                                         <option value="up">Vertical ↑ Amunt</option>
@@ -540,9 +533,9 @@
                             <div class="control-group">
                                 <label style="color:#2563eb;">Força 2 (F<sub>2</sub> - Blava):</label>
                                 <div class="control-row">
-                                    <input type="number" id="f2Val" value="40" min="0" max="80" step="10" oninput="updateVectorLab()" onchange="updateVectorLab()">
+                                    <input type="number" id="f2Val" value="40" min="0" max="80" step="10">
                                     <span>N</span>
-                                    <select id="f2Dir" onchange="updateVectorLab()">
+                                    <select id="f2Dir">
                                         <option value="right">Horitzontal → Dreta</option>
                                         <option value="left">Horitzontal ← Esquerra</option>
                                         <option value="up" selected>Vertical ↑ Amunt</option>
@@ -551,7 +544,9 @@
                                 </div>
                             </div>
 
-                            <div class="lab-output" id="labFeedback"></div>
+                            <div class="lab-output" id="labFeedback">
+                                <strong>Forces perpendiculars (90°):</strong> Pitàgores.<br>F<sub>R</sub> = √(30² + 40²) = <strong>50 N</strong>.
+                            </div>
                         </div>
 
                         <div class="svg-box">
@@ -571,21 +566,16 @@
                                     </marker>
                                 </defs>
                                 <rect width="400" height="320" fill="url(#grid10)"/>
-                                <!-- Eixos suaus -->
                                 <line x1="200" y1="0" x2="200" y2="320" stroke="#cbd5e1" stroke-width="1.5"/>
                                 <line x1="0" y1="160" x2="400" y2="160" stroke="#cbd5e1" stroke-width="1.5"/>
-                                <!-- Línies auxiliars paral·lelogram -->
-                                <line id="aux1" x1="200" y1="160" x2="200" y2="160" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
-                                <line id="aux2" x1="200" y1="160" x2="200" y2="160" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
-                                <!-- Vectors -->
+                                <line id="aux1" x1="260" y1="160" x2="260" y2="80" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                <line id="aux2" x1="200" y1="80" x2="260" y2="80" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
                                 <line id="vec1" x1="200" y1="160" x2="260" y2="160" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)"/>
                                 <line id="vec2" x1="200" y1="160" x2="200" y2="80" stroke="#2563eb" stroke-width="4" marker-end="url(#arrowBlue)"/>
                                 <line id="vecR" x1="200" y1="160" x2="260" y2="80" stroke="#059669" stroke-width="4" marker-end="url(#arrowGreen)"/>
-                                <!-- Etiquetes -->
-                                <text id="lbl1" x="265" y="155" fill="#dc2626" font-weight="bold" font-size="13">F1 = 30 N</text>
-                                <text id="lbl2" x="208" y="75" fill="#2563eb" font-weight="bold" font-size="13">F2 = 40 N</text>
-                                <text id="lblR" x="265" y="75" fill="#059669" font-weight="bold" font-size="13">FR = 50 N</text>
-                                <!-- Punt origen -->
+                                <text id="lbl1" x="266" y="155" fill="#dc2626" font-weight="bold" font-size="13">F1 = 30 N</text>
+                                <text id="lbl2" x="206" y="75" fill="#2563eb" font-weight="bold" font-size="13">F2 = 40 N</text>
+                                <text id="lblR" x="266" y="75" fill="#059669" font-weight="bold" font-size="13">FR = 50 N</text>
                                 <circle cx="200" cy="160" r="5" fill="#0f172a"/>
                                 <text x="184" y="176" fill="#0f172a" font-weight="bold" font-size="12">O</text>
                             </svg>
@@ -607,8 +597,8 @@
                     <div class="exercise-question">1. Si 1 quadre equival a 5 N, quants quadres de llargada ha de tenir una força de 35 N?</div>
                     <div class="exercise-inputs">
                         <input type="number" id="ex1_1_in" placeholder="Quadres">
-                        <button class="btn btn-hint" onclick="toggleHint('hint1_1')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx1_1()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint1_1">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="1_1">Comprova</button>
                     </div>
                     <div id="hint1_1" class="hint-box">Pista: Divideix 35 N entre 5 N per saber quants quadres ocupa.</div>
                     <div id="fb1_1" class="feedback-box"></div>
@@ -623,8 +613,8 @@
                             <option value="esq">Cap a l'esquerra</option>
                             <option value="dreta">Cap a la dreta</option>
                         </select>
-                        <button class="btn btn-hint" onclick="toggleHint('hint1_2')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx1_2()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint1_2">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="1_2">Comprova</button>
                     </div>
                     <div id="hint1_2" class="hint-box">Pista: Com que van en sentit contrari es resten (65 − 40) i guanya qui té més força.</div>
                     <div id="fb1_2" class="feedback-box"></div>
@@ -634,8 +624,8 @@
                     <div class="exercise-question">3. Una força de 60 N cap a l'est i una de 80 N cap al nord (perpendiculars 90°). Quant val F<sub>R</sub>?</div>
                     <div class="exercise-inputs">
                         <input type="number" id="ex1_3_in" placeholder="Resultat en N">
-                        <button class="btn btn-hint" onclick="toggleHint('hint1_3')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx1_3()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint1_3">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="1_3">Comprova</button>
                     </div>
                     <div id="hint1_3" class="hint-box">Pista: Aplica Pitàgores: √(60² + 80²) = √(3600 + 6400).</div>
                     <div id="fb1_3" class="feedback-box"></div>
@@ -644,7 +634,7 @@
         </section>
 
         <!-- BLOC 2 -->
-        <section id="bloc2" class="section-panel">
+        <section id="bloc2">
             <div class="card">
                 <h2>2. Càrregues i Esforços Mecànics</h2>
                 <p>Les <strong>càrregues</strong> són les forces externes que actuen sobre una estructura. Al seu interior apareixen unes tensions internes de resistència anomenades <strong>esforços</strong> (<span class="formula-pill">σ = F / A</span>).</p>
@@ -773,8 +763,8 @@
                             <option value="torsio">Torsió</option>
                             <option value="cisallament">Cisallament</option>
                         </select>
-                        <button class="btn btn-hint" onclick="toggleHint('hint2_1')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx2_1()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint2_1">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="2_1">Comprova</button>
                     </div>
                     <div id="hint2_1" class="hint-box">Pista: El pes estira les cadenes cap avall i la barra superior les aguanta cap amunt.</div>
                     <div id="fb2_1" class="feedback-box"></div>
@@ -791,8 +781,8 @@
                             <option value="torsio">Torsió</option>
                             <option value="cisallament">Cisallament</option>
                         </select>
-                        <button class="btn btn-hint" onclick="toggleHint('hint2_2')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx2_2()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint2_2">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="2_2">Comprova</button>
                     </div>
                     <div id="hint2_2" class="hint-box">Pista: Està aguantat pels extrems i rep el pes al mig tendint a doblegar-se.</div>
                     <div id="fb2_2" class="feedback-box"></div>
@@ -809,8 +799,8 @@
                             <option value="torsio">Torsió</option>
                             <option value="cisallament">Cisallament</option>
                         </select>
-                        <button class="btn btn-hint" onclick="toggleHint('hint2_3')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx2_3()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint2_3">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="2_3">Comprova</button>
                     </div>
                     <div id="hint2_3" class="hint-box">Pista: L'eix es retorça per dos girs oposats.</div>
                     <div id="fb2_3" class="feedback-box"></div>
@@ -819,7 +809,7 @@
         </section>
 
         <!-- BLOC 3 -->
-        <section id="bloc3" class="section-panel">
+        <section id="bloc3">
             <div class="card">
                 <h2>3. Condicions i Elements d'una Estructura</h2>
                 <p>Tota estructura ha de complir <strong>3 condicions bàsiques</strong>:</p>
@@ -908,8 +898,8 @@
                             <option value="plana">Col·locada plana (horitzontal)</option>
                             <option value="cantell">Col·locada de cantell (vertical, més alçada)</option>
                         </select>
-                        <button class="btn btn-hint" onclick="toggleHint('hint3_1')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx3_1()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint3_1">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="3_1">Comprova</button>
                     </div>
                     <div id="hint3_1" class="hint-box">Pista: Pensa en un regle de plàstic: de cantell costa molt més de doblegar.</div>
                     <div id="fb3_1" class="feedback-box"></div>
@@ -923,8 +913,8 @@
                             <option value="triangulacio">Triangulació afegint una barra diagonal (riostra)</option>
                             <option value="pes">Posar més pes a la part superior</option>
                         </select>
-                        <button class="btn btn-hint" onclick="toggleHint('hint3_2')">Necessito una pista</button>
-                        <button class="btn btn-check" onclick="checkEx3_2()">Comprova</button>
+                        <button type="button" class="btn btn-hint" data-hint="hint3_2">Necessito una pista</button>
+                        <button type="button" class="btn btn-check" data-check="3_2">Comprova</button>
                     </div>
                     <div id="hint3_2" class="hint-box">Pista: El triangle és l'únic polígon indeformable.</div>
                     <div id="fb3_2" class="feedback-box"></div>
@@ -939,39 +929,15 @@
     </footer>
 
     <script>
-        function showTab(tabId) {
-            var panels = document.getElementsByClassName('section-panel');
-            for (var i = 0; i < panels.length; i++) {
-                panels[i].classList.remove('active');
-            }
-            var btns = document.getElementsByClassName('tab-btn');
-            for (var j = 0; j < btns.length; j++) {
-                btns[j].classList.remove('active');
-            }
-            document.getElementById(tabId).classList.add('active');
-            document.getElementById('btn-' + tabId).classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleHint(id) {
-            var el = document.getElementById(id);
-            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
-        }
-
         function updateVectorLab() {
             var f1 = parseFloat(document.getElementById('f1Val').value) || 0;
             var f2 = parseFloat(document.getElementById('f2Val').value) || 0;
-            if (f1 < 0) f1 = 0;
-            if (f1 > 80) f1 = 80;
-            if (f2 < 0) f2 = 0;
-            if (f2 > 80) f2 = 80;
+            if (f1 < 0) f1 = 0; if (f1 > 80) f1 = 80;
+            if (f2 < 0) f2 = 0; if (f2 > 80) f2 = 80;
 
             var dir1 = document.getElementById('f1Dir').value;
             var dir2 = document.getElementById('f2Dir').value;
-
-            var ox = 200;
-            var oy = 160;
-            var scale = 2; // 20px = 10N
+            var ox = 200, oy = 160, scale = 2;
 
             function comp(mag, dir) {
                 if (dir === 'right') return { dx: mag * scale, dy: 0, nx: mag, ny: 0 };
@@ -982,186 +948,18 @@
 
             var v1 = comp(f1, dir1);
             var v2 = comp(f2, dir2);
-
             var off1x = 0, off1y = 0, off2x = 0, off2y = 0;
+
             if ((v1.dx !== 0 && v2.dx !== 0) || (v1.dy !== 0 && v2.dy !== 0)) {
                 if (v1.dx !== 0) { off1y = -6; off2y = 6; }
                 if (v1.dy !== 0) { off1x = -6; off2x = 6; }
             }
 
-            var vec1 = document.getElementById('vec1');
-            var lbl1 = document.getElementById('lbl1');
-            if (f1 > 0) {
-                vec1.style.display = 'inline';
-                lbl1.style.display = 'inline';
-                vec1.setAttribute('x1', ox + off1x);
-                vec1.setAttribute('y1', oy + off1y);
-                vec1.setAttribute('x2', ox + off1x + v1.dx);
-                vec1.setAttribute('y2', oy + off1y + v1.dy);
-                lbl1.setAttribute('x', ox + off1x + v1.dx + (v1.dx < 0 ? -65 : 6));
-                lbl1.setAttribute('y', oy + off1y + v1.dy - 6);
-                lbl1.textContent = 'F1 = ' + f1 + ' N';
-            } else {
-                vec1.style.display = 'none';
-                lbl1.style.display = 'none';
-            }
-
-            var vec2 = document.getElementById('vec2');
-            var lbl2 = document.getElementById('lbl2');
-            if (f2 > 0) {
-                vec2.style.display = 'inline';
-                lbl2.style.display = 'inline';
-                vec2.setAttribute('x1', ox + off2x);
-                vec2.setAttribute('y1', oy + off2y);
-                vec2.setAttribute('x2', ox + off2x + v2.dx);
-                vec2.setAttribute('y2', oy + off2y + v2.dy);
-                lbl2.setAttribute('x', ox + off2x + v2.dx + (v2.dx < 0 ? -65 : 6));
-                lbl2.setAttribute('y', oy + off2y + v2.dy + (v2.dy > 0 ? 15 : -6));
-                lbl2.textContent = 'F2 = ' + f2 + ' N';
-            } else {
-                vec2.style.display = 'none';
-                lbl2.style.display = 'none';
-            }
-
-            var rx = v1.nx + v2.nx;
-            var ry = v1.ny + v2.ny;
-            var fr = Math.sqrt(rx * rx + ry * ry);
-
-            var aux1 = document.getElementById('aux1');
-            var aux2 = document.getElementById('aux2');
-            if (f1 > 0 && f2 > 0 && ((v1.nx !== 0 && v2.ny !== 0) || (v1.ny !== 0 && v2.nx !== 0))) {
-                aux1.style.display = 'inline';
-                aux2.style.display = 'inline';
-                aux1.setAttribute('x1', ox + v1.dx);
-                aux1.setAttribute('y1', oy + v1.dy);
-                aux1.setAttribute('x2', ox + v1.dx + v2.dx);
-                aux1.setAttribute('y2', oy + v1.dy + v2.dy);
-                aux2.setAttribute('x1', ox + v2.dx);
-                aux2.setAttribute('y1', oy + v2.dy);
-                aux2.setAttribute('x2', ox + v1.dx + v2.dx);
-                aux2.setAttribute('y2', oy + v1.dy + v2.dy);
-            } else {
-                aux1.style.display = 'none';
-                aux2.style.display = 'none';
-            }
-
-            var vecR = document.getElementById('vecR');
-            var lblR = document.getElementById('lblR');
-            if (fr > 0.01) {
-                vecR.style.display = 'inline';
-                lblR.style.display = 'inline';
-                var rOffY = (v1.dy === 0 && v2.dy === 0) ? 22 : 0;
-                var rOffX = (v1.dx === 0 && v2.dx === 0) ? 22 : 0;
-                var endX = ox + rOffX + rx * scale;
-                var endY = oy + rOffY - ry * scale;
-                vecR.setAttribute('x1', ox + rOffX);
-                vecR.setAttribute('y1', oy + rOffY);
-                vecR.setAttribute('x2', endX);
-                vecR.setAttribute('y2', endY);
-                var frText = (Math.round(fr * 10) / 10) + ' N';
-                lblR.setAttribute('x', endX + (rx < 0 ? -75 : 6));
-                lblR.setAttribute('y', endY + (ry < 0 ? 15 : -6));
-                lblR.textContent = 'FR = ' + frText;
-            } else {
-                vecR.style.display = 'none';
-                lblR.style.display = 'none';
-            }
-
-            var fb = document.getElementById('labFeedback');
-            if (fr === 0) {
-                fb.innerHTML = '<strong>Forces en equilibri:</strong> F<sub>R</sub> = 0 N. El cos es manté en repòs.';
-            } else if (dir1 === dir2) {
-                fb.innerHTML = '<strong>Mateixa direcció i sentit:</strong> Se sumen.<br>F<sub>R</sub> = ' + f1 + ' N + ' + f2 + ' N = <strong>' + fr + ' N</strong> (' + (fr / 10) + ' quadres).';
-            } else if ((v1.nx !== 0 && v2.nx !== 0) || (v1.ny !== 0 && v2.ny !== 0)) {
-                fb.innerHTML = '<strong>Mateixa direcció i sentit contrari:</strong> Es resten.<br>F<sub>R</sub> = ' + Math.max(f1, f2) + ' N − ' + Math.min(f1, f2) + ' N = <strong>' + fr + ' N</strong> (' + (fr / 10) + ' quadres).';
-            } else {
-                fb.innerHTML = '<strong>Forces perpendiculars (90°):</strong> Pitàgores.<br>F<sub>R</sub> = √(' + f1 + '² + ' + f2 + '²) = <strong>' + (Math.round(fr * 100) / 100) + ' N</strong>.';
-            }
-        }
-
-        function setFeedback(id, isOk, msg) {
-            var el = document.getElementById(id);
-            el.style.display = 'block';
-            el.className = 'feedback-box ' + (isOk ? 'feedback-ok' : 'feedback-err');
-            el.innerHTML = msg;
-        }
-
-        function checkEx1_1() {
-            var val = parseFloat(document.getElementById('ex1_1_in').value);
-            if (val === 7) {
-                setFeedback('fb1_1', true, '<strong>Correcte!</strong> 35 N ÷ 5 N/quadre = <strong>7 quadres</strong>.');
-            } else {
-                setFeedback('fb1_1', false, '<strong>Revisa el càlcul:</strong> Divideix 35 entre 5.');
-            }
-        }
-
-        function checkEx1_2() {
-            var val = parseFloat(document.getElementById('ex1_2_val').value);
-            var dir = document.getElementById('ex1_2_dir').value;
-            if (val === 25 && dir === 'esq') {
-                setFeedback('fb1_2', true, '<strong>Molt bé!</strong> 65 N − 40 N = <strong>25 N cap a l\'esquerra</strong>.');
-            } else {
-                setFeedback('fb1_2', false, '<strong>Torna-ho a provar:</strong> Resta 65 − 40 i tria el sentit de la força més gran.');
-            }
-        }
-
-        function checkEx1_3() {
-            var val = parseFloat(document.getElementById('ex1_3_in').value);
-            if (val === 100) {
-                setFeedback('fb1_3', true, '<strong>Excel·lent!</strong> √(60² + 80²) = √10000 = <strong>100 N</strong>.');
-            } else {
-                setFeedback('fb1_3', false, '<strong>Incorrecte:</strong> Calcula l\'arrel quadrada de 60² + 80².');
-            }
-        }
-
-        function checkEx2_1() {
-            var val = document.getElementById('ex2_1_in').value;
-            if (val === 'traccio') {
-                setFeedback('fb2_1', true, '<strong>Correcte!</strong> Les cadenes pateixen <strong>tracció</strong> perquè s\'estiren.');
-            } else {
-                setFeedback('fb2_1', false, '<strong>No exactament:</strong> Les forces estiren la cadena cap enfora: és <strong>tracció</strong>.');
-            }
-        }
-
-        function checkEx2_2() {
-            var val = document.getElementById('ex2_2_in').value;
-            if (val === 'flexio') {
-                setFeedback('fb2_2', true, '<strong>Molt bé!</strong> El seient treballa a <strong>flexió</strong> perquè es corba.');
-            } else {
-                setFeedback('fb2_2', false, '<strong>Revisa-ho:</strong> Un tauler recolzat als extrems que es doblega al mig pateix <strong>flexió</strong>.');
-            }
-        }
-
-        function checkEx2_3() {
-            var val = document.getElementById('ex2_3_in').value;
-            if (val === 'torsio') {
-                setFeedback('fb2_3', true, '<strong>Exacte!</strong> L\'eix es retorça per <strong>torsió</strong>.');
-            } else {
-                setFeedback('fb2_3', false, '<strong>Torna-ho a intentar:</strong> Dos girs oposats produeixen <strong>torsió</strong>.');
-            }
-        }
-
-        function checkEx3_1() {
-            var val = document.getElementById('ex3_1_in').value;
-            if (val === 'cantell') {
-                setFeedback('fb3_1', true, '<strong>Correcte!</strong> De <strong>cantell</strong> resisteix molt millor la flexió.');
-            } else {
-                setFeedback('fb3_1', false, '<strong>Al contrari:</strong> Col·locada de <strong>cantell</strong> té més alçada i costa molt més de corbar.');
-            }
-        }
-
-        function checkEx3_2() {
-            var val = document.getElementById('ex3_2_in').value;
-            if (val === 'triangulacio') {
-                setFeedback('fb3_2', true, '<strong>Perfecte!</strong> La <strong>triangulació</strong> amb riostres fa indeformable l\'estructura.');
-            } else {
-                setFeedback('fb3_2', false, '<strong>Incorrecte:</strong> Cal aplicar la <strong>triangulació</strong> afegint una diagonal (riostra).');
-            }
-        }
-
-        updateVectorLab();
-    </script>
-</body>
-</html>
-
-```
+            var vec1 = document.getElementById('vec1'), lbl1 = document.getElementById('lbl1');
+            vec1.style.display = f1 > 0 ? 'inline' : 'none';
+            lbl1.style.display = f1 > 0 ? 'inline' : 'none';
+            vec1.setAttribute('x1', ox + off1x); vec1.setAttribute('y1', oy + off1y);
+            vec1.setAttribute('x2', ox + off1x + v1.dx); vec1.setAttribute('y2', oy + off1y + v1.dy);
+            lbl1.setAttribute('x', ox + off1x + v1.dx + (v1.dx < 0 ? -68 : 6));
+            lbl1.setAttribute('y', oy + off1y + v1.dy - 6);
+            lbl1.textContent = 'F1 = ' + f1 + ' N';
