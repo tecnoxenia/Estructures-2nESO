@@ -1,17 +1,3 @@
-Per què passaven aquests dos errors a la web (`[https://tecnoxenia.github.io/Estructures-2nESO/](https://tecnoxenia.github.io/Estructures-2nESO/)`):
-
-1. **Per què fallaven els botons i el dibuix dels vectors?** En enganxar el codi anterior, el `<script>` del final devia quedar tallat o mal tancat, i en fallar JavaScript ni es dibuixava la quadrícula dels vectors ni funcionaven els botons de canvi de pestanya.
-2. **Solució definitiva que inclou aquest codi:**
-* **Vectors 100% visibles i blindats:** En lloc de dependre d'un `<canvas>` que pot fallar o quedar blanc, el laboratori de vectors utilitza **SVG dinàmic amb etiqueta de text (`F1`, `F2`, `FR`), quadrícula a escala real (1 quadre = 10 N), punta de fletxa nítida i llegenda de colors** que s'actualitza a l'instant en canviar qualsevol número o direcció.
-* **Navegació a prova d'errors i accés total:** Els botons superiors (`1. Les Forces i Vectors`, `2. Els Esforços Mecànics`, `3. Estructures i Elements`) funcionen amb un script ultra-senzill i, a més, **tots els blocs es poden veure directament** amb navegació ràpida o per pestanyes perquè cap alumne es quedi mai bloquejat fora dels apartats d'esforços o estructures.
-
-
-
-### Codi HTML complet (copia'l sencer fins al final `</html>`)
-
-Substitueix el contingut de `index.html` a GitHub per aquest codi:
-
-```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
