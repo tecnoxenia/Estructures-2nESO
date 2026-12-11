@@ -38,3 +38,2075 @@
     .tab-scroll::-webkit-scrollbar-thumb {
       background: #94a3b8;
       border-radius: 999px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR FIXA -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identitat i Títol -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-extrabold shadow-md glow-amber">
+          <i data-lucide="triangle" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Institut Pere Vives · 2n ESO</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+            Tecnologia · Forces, esforços i estructures
+          </h1>
+        </div>
+      </div>
+
+      <!-- Marcador de Puntuació Global -->
+      <div class="flex items-center gap-3 sm:gap-5 bg-slate-800/90 px-4 py-2 rounded-2xl border border-slate-700">
+        <div class="text-right">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Puntuació Global</div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="header-score" class="text-xl font-extrabold text-amber-400 font-mono-tech">0</span>
+            <span class="text-xs text-slate-400 font-mono-tech">/ <span id="header-max-score">340</span> pts</span>
+          </div>
+        </div>
+        <div class="h-8 w-px bg-slate-700"></div>
+        <div class="flex flex-col items-center">
+          <span id="header-percent" class="text-sm font-bold text-emerald-400 font-mono-tech">0%</span>
+          <div class="w-16 sm:w-24 h-2 bg-slate-700 rounded-full overflow-hidden mt-1">
+            <div id="header-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <button onclick="openResetModal()" title="Reiniciar progrés" class="ml-1 p-2 rounded-xl bg-slate-700 hover:bg-rose-600/90 text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Reiniciar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓ PER BLOCS -->
+    <nav class="bg-slate-800/70 border-t border-slate-700/80">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto tab-scroll" id="nav-tabs">
+        <!-- Generat dinàmicament per JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Banner d'orientacions -->
+    <div id="intro-banner" class="mb-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+      <div class="flex items-start gap-3.5">
+        <div class="p-2.5 bg-white/15 rounded-xl backdrop-blur-sm shrink-0 mt-0.5">
+          <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-300"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-lg">Entrenament interactiu · Tema 4: Forces, esforços i estructures</h2>
+          <p class="text-sm text-blue-100 mt-0.5">
+            Practica els 5 blocs del temari i prepara l'examen amb simuladors de vectors i estabilitat, preguntes tipus test (+10 pts) i preguntes obertes (+20 pts) avaluades amb vocabulari tècnic.
+          </p>
+        </div>
+      </div>
+      <button onclick="switchTab('resum')" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-xl shadow transition flex items-center gap-2">
+        <i data-lucide="award" class="w-4 h-4"></i>
+        Veure Resultats
+      </button>
+    </div>
+
+    <!-- CONTENIDORS DELS BLOCS -->
+    <div id="view-container"></div>
+
+  </main>
+
+  <!-- PEU DE PÀGINA -->
+  <footer class="bg-slate-900 text-slate-400 py-5 px-4 text-center text-xs border-t border-slate-800 no-print">
+    <p>Material de repàs interactiu · Departament de Tecnologia · Institut Pere Vives (2n d'ESO · Curs 2025-2026)</p>
+  </footer>
+
+  <!-- MODAL DE CONFIRMACIÓ PER REINICIAR -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 text-rose-600 mb-3">
+        <div class="p-2.5 bg-rose-100 rounded-xl">
+          <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">Reiniciar tot el progrés?</h3>
+      </div>
+      <p class="text-sm text-slate-600 mb-6">
+        S'esborraran totes les teves respostes, la puntuació acumulada i els exercicis completats dels 5 blocs per tornar a començar com un examen nou.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100">
+          Cancel·lar
+        </button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow">
+          Sí, reiniciar ara
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÒGICA DE L'APLICACIÓ -->
+  <script>
+    // =========================================================================
+    // 1. DADES DEL TEMARI I EXERCICIS (INSTITUT PERE VIVES - 2n ESO - TEMA 4)
+    // =========================================================================
+    const TABS = [
+      { id: 'bloc1', short: 'Bloc 1', title: 'Forces, Vectors i Newton', icon: 'move-right', maxPts: 70 },
+      { id: 'bloc2', short: 'Bloc 2', title: 'Els 5 Esforços i la Flexió', icon: 'wrench', maxPts: 80 },
+      { id: 'bloc3', short: 'Bloc 3', title: 'Propietats i Bigues', icon: 'shield-check', maxPts: 60 },
+      { id: 'bloc4', short: 'Bloc 4', title: 'Estabilitat i Triangulació', icon: 'triangle', maxPts: 70 },
+      { id: 'bloc5', short: 'Bloc 5', title: 'Elements, Tipus i Gaudí', icon: 'landmark', maxPts: 60 },
+      { id: 'resum', short: 'Resultats', title: 'Certificat i Nota Final', icon: 'award', maxPts: 0 }
+    ];
+
+    // Preguntes Tipus Test per Bloc (+10 punts cadascuna, basades en els exàmens reals)
+    const QUIZ_DATA = {
+      bloc1: [
+        {
+          id: 'b1_q1',
+          question: '1. Si circules amb tren i en un moment donat el tren frena bruscament, una persona que viatgi en un dels vagons i que no estigui agafada enlloc es desplaçarà cap:',
+          options: [
+            'Endarrere.',
+            'Endavant (per inèrcia, tendeix a mantenir la velocitat que portava).',
+            'No es mourà.',
+            'Cap és correcta.'
+          ],
+          correct: 1,
+          explanation: 'Per la primera llei de Newton (principi d’inèrcia), el nostre cos tendeix a continuar movent-se endavant a la velocitat que duia el tren quan aquest frena de cop.'
+        },
+        {
+          id: 'b1_q2',
+          question: '2. Si un disc llisca sobre gel on suposem que no hi ha fregament, què passarà?',
+          options: [
+            'S’aturarà immediatament.',
+            'Anirà cada cop més ràpid.',
+            'Continuarà amb la velocitat que portava i només s’aturarà quan hi hagi una força externa que l’aturi.',
+            'Canviarà de direcció tot sol.'
+          ],
+          correct: 2,
+          explanation: 'Un cos en moviment sense fregament ni forces externes manté indefinidament la seva velocitat i direcció (Moviment Rectilini Uniforme), fins que una força externa modifiqui el seu estat.'
+        },
+        {
+          id: 'b1_q3',
+          question: '3. Quina és la unitat per mesurar una força i quin aparell s’utilitza per mesurar-la?',
+          options: [
+            'Quilograms (kg) i la balança.',
+            'Joules (J) i el termòmetre.',
+            'Newtons (N) i el dinamòmetre (basat en l’estirament d’una molla).',
+            'Metres (m) i el regle.'
+          ],
+          correct: 2,
+          explanation: 'Les forces es mesuren en Newtons (N) i l’instrument és el dinamòmetre, inventat per Isaac Newton, on l’allargament d’una molla és proporcional a la força.'
+        }
+      ],
+      bloc2: [
+        {
+          id: 'b2_q1',
+          question: '1. Quin és l’esforç al qual està sotmès el cable d’una bombeta que penja del sostre?',
+          options: [
+            'Tracció (les forces tendeixen a estirar el cable).',
+            'Compressió.',
+            'Flexió.',
+            'Torsió.'
+          ],
+          correct: 0,
+          explanation: 'El pes de la bombeta estira cap avall i el sostre aguanta cap amunt: dues forces oposades que tendeixen a allargar el cable produeixen un esforç de tracció.'
+        },
+        {
+          id: 'b2_q2',
+          question: '2. Observa el gronxador de l’esquema inferior. Quin esforç suporten (1) les cadenes, (2) el travesser superior on pengen, i (4) les potes laterals que toquen a terra?',
+          diagram: 'swing',
+          options: [
+            '(1) Flexió · (2) Compressió · (4) Torsió',
+            '(1) Tracció · (2) Flexió · (4) Compressió',
+            '(1) Compressió · (2) Tracció · (4) Flexió',
+            '(1) Cisallament · (2) Flexió · (4) Tracció'
+          ],
+          correct: 1,
+          explanation: 'Les cadenes (1) s’estiren (tracció); la barra horitzontal superior (2) es corba pel pes (flexió); i les potes inclinades (4) suporten el pes cap a terra (compressió).'
+        },
+        {
+          id: 'b2_q3',
+          question: '3. Què és el vinclament (pandeo) en una peça estructural?',
+          options: [
+            'El trencament sobtat per un cop sec.',
+            'La deformació lateral que pateixen els pilars o barres sotmeses a compressió quan són molt llargues i primes.',
+            'L’estirament d’un cable d’acer.',
+            'El gir d’un cargol amb el tornavís.'
+          ],
+          correct: 1,
+          explanation: 'El vinclament apareix quan una peça sotmesa a compressió és massa llarga i prima respecte a la seva amplada i es doblega cap a un costat.'
+        },
+        {
+          id: 'b2_q4',
+          question: '4. Quan una biga suporta una càrrega al centre i pateix flexió, quins dos esforços interns apareixen a la part superior i a la part inferior?',
+          options: [
+            'Torsió a dalt i cisallament a baix.',
+            'Tracció a dalt i compressió a baix.',
+            'Compressió a la zona superior (s’escurça) i tracció a la zona inferior (s’estira).',
+            'Només compressió a tota la biga.'
+          ],
+          correct: 2,
+          explanation: 'En corbar-se cap avall per flexió, les fibres superiors s’aixafen (compressió) mentre que les fibres inferiors s’estiren (tracció).'
+        }
+      ],
+      bloc3: [
+        {
+          id: 'b3_q1',
+          question: '1. Quina propietat mecànica indica la capacitat de suportar cops o xocs sense trencar-se, i quina indica l’oposició a ser ratllat o penetrat?',
+          options: [
+            'Elasticitat i plasticitat.',
+            'Tenacitat (cops) i duresa (ser ratllat o penetrat).',
+            'Fragilitat i ductilitat.',
+            'Mal·leabilitat i resistència.'
+          ],
+          correct: 1,
+          explanation: 'Un material tenaç (com l’acer d’un martell) resisteix cops sense trencar-se (el contrari és fràgil, com el vidre). La duresa és l’oposició a ser ratllat o tallat.'
+        },
+        {
+          id: 'b3_q2',
+          question: '2. Com suporta millor un esforç de flexió una mateixa biga rectangular de fusta o metall?',
+          diagram: 'beam',
+          options: [
+            'Col·locada plana (horitzontal, amb poca alçada).',
+            'Col·locada de cantell (vertical, amb més alçada en la direcció de la força).',
+            'Suporta exactament el mateix en totes dues posicions.',
+            'Si la tallem per la meitat.'
+          ],
+          correct: 1,
+          explanation: 'Col·locada de cantell té molt més gruix en el sentit vertical on actua la càrrega: allunya el material del centre (eix neutre) i redueix moltíssim la deformació per flexió.'
+        }
+      ],
+      bloc4: [
+        {
+          id: 'b4_q1',
+          question: '1. Quina d’aquestes opcions triaries perquè una estructura fos MÉS estable?',
+          options: [
+            'Fer-la molt més alta i estreta.',
+            'Desplaçar el centre de gravetat fora de la seva base.',
+            'Disminuir la superfície de la base.',
+            'Eixamplar la base, baixar el centre de gravetat, clavar-la a terra i subjectar-la amb tensors o tirants.'
+          ],
+          correct: 3,
+          explanation: 'Una estructura és estable quan la vertical del centre de gravetat cau dins la base. Bases amples, centres de gravetat baixos, fonaments i tirants augmenten l’estabilitat.'
+        },
+        {
+          id: 'b4_q2',
+          question: '2. Quin és el polígon indeformable bàsic que utilitzem en tecnologia per fer rígides les estructures d’armadura (grues, torres, ponts)?',
+          options: [
+            'El quadrat.',
+            'El triangle (triangulació).',
+            'El pentàgon.',
+            'El rectangle.'
+          ],
+          correct: 1,
+          explanation: 'El triangle és l’únic polígon que no es pot deformar sense variar la longitud de les seves barres. Per fer rígid un quadrat, hi afegim una barra diagonal per dividir-lo en triangles.'
+        },
+        {
+          id: 'b4_q3',
+          question: '3. Quantes barres diagonals mínimes cal afegir a una estructura formada per 3 quadrats units perquè sigui completament indeformable?',
+          options: [
+            '1 barra diagonal.',
+            '2 barres diagonals.',
+            '3 barres diagonals (una diagonal per cada quadrat que vulguem triangular).',
+            '6 barres diagonals.'
+          ],
+          correct: 2,
+          explanation: 'Cada quadrat té 4 costats i és deformable; afegint 1 barra diagonal a cada quadrat el convertim en 2 triangles rígids. Per a 3 quadrats calen 3 barres diagonals.'
+        }
+      ],
+      bloc5: [
+        {
+          id: 'b5_q1',
+          question: '1. Quina diferència principal hi ha entre els pilars (elements verticals) i les bigues (elements horitzontals) d’un edifici?',
+          options: [
+            'Els pilars treballen sobretot a compressió i les bigues treballen sobretot a flexió (i cisallament als extrems).',
+            'Els pilars treballen a tracció i les bigues a torsió.',
+            'Tots dos treballen únicament a tracció.',
+            'Les bigues van sota terra i els pilars al sostre.'
+          ],
+          correct: 0,
+          explanation: 'Els pilars i columnes recullen el pes cap als fonaments treballant a compressió. Les bigues suporten càrregues en posició horitzontal i treballen a flexió.'
+        },
+        {
+          id: 'b5_q2',
+          question: '2. Per què Antoni Gaudí dissenyava arcs catenaris (com els de la Sagrada Família o la Pedrera) fent servir cadenes penjades cap per avall?',
+          options: [
+            'Per decorar les façanes amb formes rectangulars.',
+            'Perquè en invertir la forma d’una cadena que només treballa a tracció, s’obté un arc que només treballa a compressió pura, sense flexió ni tracció.',
+            'Per evitar utilitzar fonaments sota terra.',
+            'Per fer que els edificis tinguessin el centre de gravetat fora de la base.'
+          ],
+          correct: 1,
+          explanation: 'Una cadena penjant només suporta tracció. En girar-ne la forma 180° (arc catenari), totes les forces passen a ser de compressió pura, ideal per a pedra o maó.'
+        }
+      ]
+    };
+
+    // Preguntes Obertes amb avaluació per paraules clau tècniques (+20 punts cadascuna)
+    const OPEN_QUESTIONS = {
+      bloc1: [
+        {
+          id: 'b1_o1',
+          title: 'Pregunta oberta 1 · Vectors de força i equilibri',
+          prompt: 'Enumera els 4 elements d’un vector força i explica què passa amb la força resultant i el moviment d’un cos si dues forces tenen la mateixa direcció, el mateix mòdul (ex. 30 N) i sentit contrari.',
+          hint: 'Pista: Pensa on comença la fletxa, la recta, cap on apunta i el valor en Newtons; després calcula la suma o resta.',
+          keywords: [
+            { word: 'aplicacio', label: 'punt d’aplicació' },
+            { word: 'direccio', label: 'direcció' },
+            { word: 'sentit', label: 'sentit' },
+            { word: 'modul', label: 'mòdul (Newtons)' },
+            { word: 'equilibri', label: 'equilibri / resultant 0 N' }
+          ],
+          modelAnswer: 'Un vector força té 4 elements: <strong>punt d’aplicació</strong> (on actua), <strong>direcció</strong> (línia recta), <strong>sentit</strong> (cap on apunta la fletxa) i <strong>mòdul</strong> (valor en Newtons). Si dues forces tenen la mateixa direcció, el mateix mòdul i sentit contrari, es resten i s’anul·len: la força resultant és <strong>0 N</strong> i el cos queda en <strong>equilibri</strong> (repòs o velocitat constant).'
+        }
+      ],
+      bloc2: [
+        {
+          id: 'b2_o1',
+          title: 'Pregunta oberta 2 (Examen Pere Vives) · Flexió i Formigó Armat',
+          prompt: 'Explica per què la flexió és una barreja de compressió i tracció. En una biga de formigó armat sotmesa a flexió (sabent que el formigó resisteix molt bé la compressió i l’acer resisteix molt bé la tracció), on ubicaries el formigó i on les malles d’acer?',
+          hint: 'Pista: Indica què passa a la zona superior i a la zona inferior de la biga quan es corba cap avall.',
+          keywords: [
+            { word: 'superior', label: 'zona superior (dalt)' },
+            { word: 'compressio', label: 'compressió' },
+            { word: 'inferior', label: 'zona inferior (baix)' },
+            { word: 'traccio', label: 'tracció' },
+            { word: 'acer', label: 'acer a la part inferior' }
+          ],
+          modelAnswer: 'Quan una biga es corba per flexió, la <strong>zona superior</strong> s’escurça i suporta <strong>compressió</strong>, mentre que la <strong>zona inferior</strong> s’estira i suporta <strong>tracció</strong>. Per això, en una biga de formigó armat el formigó resisteix la compressió (sobretot a la part superior) i les barres o malles d’<strong>acer</strong> es col·loquen a la <strong>zona inferior</strong> per resistir la tracció i evitar que la biga s’esquerdi.'
+        }
+      ],
+      bloc3: [
+        {
+          id: 'b3_o1',
+          title: 'Pregunta oberta 3 (Examen Pere Vives) · Forma de les bigues i propietats',
+          prompt: 'Explica per què una biga col·locada de cantell (vertical) o amb perfil en I suporta molt millor un esforç de flexió que una biga col·locada plana, i defineix què vol dir que un material sigui resistent i rígid.',
+          hint: 'Pista: Relaciona l’alçada del perfil amb la distància a la zona central i recorda les 3 condicions d’una estructura.',
+          keywords: [
+            { word: 'cantell', label: 'de cantell / alçada' },
+            { word: 'deformi', label: 'menys deformació / fletxa' },
+            { word: 'resistent', label: 'resistent (sense trencar-se)' },
+            { word: 'rigid', label: 'rígid (sense deformar-se)' }
+          ],
+          modelAnswer: 'Col·locada <strong>de cantell</strong> (o amb un perfil en I / tubular), la biga concentra més material a la part superior i inferior, lluny del centre, cosa que augmenta molt la resistència a la flexió i evita que es <strong>deformi</strong> o es corbi. A més, una estructura ha de ser <strong>resistent</strong> (suportar càrregues sense trencar-se) i <strong>rígida</strong> (no deformar-se excessivament sota els esforços).'
+        }
+      ],
+      bloc4: [
+        {
+          id: 'b4_o1',
+          title: 'Pregunta oberta 4 (Examen Pere Vives) · Estabilitat i reforç d’un suport',
+          prompt: 'Un suport en forma de L ha d’aguantar una gran càrrega a l’extrem del voladís. Descriu 3 solucions constructives per augmentar la seva estabilitat i rigidesa, i anomena les 3 condicions que ha de complir tota estructura.',
+          hint: 'Pista: Pensa en el puntal diagonal inferior, el tirant superior, ampliar la base / ancoratge i en resistent, rígida i estable.',
+          keywords: [
+            { word: 'puntal', label: 'puntal / cartela diagonal' },
+            { word: 'tirant', label: 'tirant / tensor' },
+            { word: 'base', label: 'ampliar base / fonaments' },
+            { word: 'resistent', label: 'resistent' },
+            { word: 'rigida', label: 'rígida' },
+            { word: 'estable', label: 'estable' }
+          ],
+          modelAnswer: 'Tota estructura ha de ser <strong>resistent</strong>, <strong>rígida</strong> i <strong>estable</strong>. Per reforçar un suport en L podem: (1) posar un <strong>puntal</strong> o cartela diagonal a sota (forma un triangle i treballa a compressió); (2) afegir un <strong>tirant</strong> o cable superior lligat a la paret/columna (treballa a tracció); i (3) <strong>ampliar la base</strong> i ancorar-la amb fonaments o contrapès perquè la vertical del centre de gravetat no surti de la base.'
+        }
+      ],
+      bloc5: [
+        {
+          id: 'b5_o1',
+          title: 'Pregunta oberta 5 · Elements d’un edifici i arcs',
+          prompt: 'Explica la funció dels fonaments (llosa de fonamentació), dels pilars i dels tirants en una estructura, i explica què aporten els arcs i les voltes (com els arcs catenaris de Gaudí).',
+          hint: 'Pista: Relaciona cada element amb el repartiment del pes al terreny i el tipus d’esforç que suporta.',
+          keywords: [
+            { word: 'fonaments', label: 'fonaments (base / terreny)' },
+            { word: 'compressio', label: 'compressió' },
+            { word: 'traccio', label: 'tracció' },
+            { word: 'arc', label: 'arc / dovelles' }
+          ],
+          modelAnswer: 'Els <strong>fonaments</strong> són la base sota terra que reparteix tot el pes de l’estructura sobre el terreny. Els pilars suporten sobretot esforços de <strong>compressió</strong>, mentre que els tirants o cables treballen a <strong>tracció</strong> per estabilitzar l’estructura. Un <strong>arc</strong> (format per dovelles o de forma catenària com els de Gaudí) permet salvar grans llums fent que les peces treballin únicament a compressió, evitant la flexió i la tracció.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTAT GLOBAL DE L'APLICACIÓ (CLAU ÚNICA PER A TEMA 4)
+    // =========================================================================
+    const STORAGE_KEY = 'perevives_estructures_2eso_v1';
+
+    const DEFAULT_STATE = {
+      activeTab: 'bloc1',
+      quizAnswers: {},
+      openAnswers: {},
+      b1VectorsAnswers: {},     // { 0: { mod: '', dir: '' }, ... }
+      b1VectorsScore: 0,        // max 20 pts
+      b2SelectedEffort: 'traccio',
+      b2ClassifyAnswers: {},    // { 0: 'Tracció', ... }
+      b2ClassifyScore: 0,       // max 20 pts
+      b3PropsAnswers: {},       // { 0: 'Resistència', ... }
+      b3PropsScore: 0,          // max 20 pts
+      b4SelectedSolutions: [],  // array d'IDs seleccionats per al suport en L
+      b4SupportChecked: false,
+      b4SupportScore: 0,        // max 20 pts
+      b5ClassifyAnswers: {},    // { 0: 'D\'armadura', ... }
+      b5ClassifyScore: 0        // max 20 pts
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('No s’ha pogut carregar l’estat guardat:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('No s’ha pogut desar l’estat:', e);
+      }
+      updateHeaderScore();
+      renderNavTabs();
+    }
+
+    function calculateScores() {
+      const scores = { bloc1: 0, bloc2: 0, bloc3: 0, bloc4: 0, bloc5: 0 };
+
+      Object.keys(QUIZ_DATA).forEach(bloc => {
+        QUIZ_DATA[bloc].forEach(q => {
+          if (state.quizAnswers[q.id] === q.correct) {
+            scores[bloc] += 10;
+          }
+        });
+      });
+
+      Object.keys(OPEN_QUESTIONS).forEach(bloc => {
+        OPEN_QUESTIONS[bloc].forEach(oq => {
+          const ans = state.openAnswers[oq.id];
+          if (ans && ans.evaluated) {
+            scores[bloc] += ans.score;
+          }
+        });
+      });
+
+      scores.bloc1 += state.b1VectorsScore || 0;  // max 20
+      scores.bloc2 += state.b2ClassifyScore || 0; // max 20
+      scores.bloc3 += state.b3PropsScore || 0;    // max 20
+      scores.bloc4 += state.b4SupportScore || 0;  // max 20
+      scores.bloc5 += state.b5ClassifyScore || 0; // max 20
+
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      const maxTotal = 340;
+      return { scores, total, maxTotal };
+    }
+
+    function updateHeaderScore() {
+      const { total, maxTotal } = calculateScores();
+      const pct = Math.round((total / maxTotal) * 100);
+      document.getElementById('header-score').textContent = total;
+      document.getElementById('header-max-score').textContent = maxTotal;
+      document.getElementById('header-percent').textContent = pct + '%';
+      document.getElementById('header-progress-bar').style.width = pct + '%';
+    }
+
+    // =========================================================================
+    // 3. NAVEGACIÓ I RENDERITZACIÓ GENERAL
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavTabs() {
+      const container = document.getElementById('nav-tabs');
+      const { scores } = calculateScores();
+
+      container.innerHTML = TABS.map(tab => {
+        const isActive = state.activeTab === tab.id;
+        const pts = scores[tab.id] !== undefined ? scores[tab.id] : null;
+        const isComplete = pts !== null && pts === tab.maxPts;
+
+        return `
+          <button onclick="switchTab('${tab.id}')"
+            class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              isActive
+                ? 'bg-amber-400 text-slate-950 shadow-md'
+                : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
+            }">
+            <i data-lucide="${tab.icon}" class="w-4 h-4 ${isActive ? 'text-slate-900' : 'text-amber-400'}"></i>
+            <span>${tab.short}</span>
+            ${pts !== null ? `
+              <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono-tech ${
+                isActive
+                  ? 'bg-slate-950/15 text-slate-950'
+                  : isComplete
+                    ? 'bg-emerald-500/20 text-emerald-300'
+                    : 'bg-slate-700 text-slate-300'
+              }">
+                ${pts}/${tab.maxPts}
+              </span>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById('view-container');
+      switch (state.activeTab) {
+        case 'bloc1':
+          container.innerHTML = renderBloc1();
+          drawVectorCanvas();
+          break;
+        case 'bloc2':
+          container.innerHTML = renderBloc2();
+          break;
+        case 'bloc3':
+          container.innerHTML = renderBloc3();
+          break;
+        case 'bloc4':
+          container.innerHTML = renderBloc4();
+          drawStabilityCanvas();
+          drawTriangleCanvas();
+          break;
+        case 'bloc5':
+          container.innerHTML = renderBloc5();
+          break;
+        case 'resum':
+          container.innerHTML = renderResum();
+          break;
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. COMPONENTS REUTILITZABLES (TEST, DIAGRAMES D'EXAMEN I PREGUNTES OBERTES)
+    // =========================================================================
+    function renderQuizDiagram(type) {
+      if (type === 'swing') {
+        return `
+          <div class="mb-4 p-3 bg-white rounded-xl border border-slate-200 flex justify-center">
+            <svg viewBox="0 0 360 190" class="w-full max-w-sm h-44">
+              <!-- Terra -->
+              <line x1="20" y1="170" x2="340" y2="170" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+              <!-- Potes laterals (4) -->
+              <line x1="80" y1="40" x2="40" y2="170" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+              <line x1="80" y1="40" x2="115" y2="170" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+              <line x1="280" y1="40" x2="245" y2="170" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+              <line x1="280" y1="40" x2="320" y2="170" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+              <!-- Travesser superior (2) -->
+              <line x1="72" y1="40" x2="288" y2="40" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
+              <!-- Cadenes (1) -->
+              <line x1="145" y1="45" x2="145" y2="128" stroke="#f59e0b" stroke-width="4" stroke-dasharray="5,3"/>
+              <line x1="215" y1="45" x2="215" y2="128" stroke="#f59e0b" stroke-width="4" stroke-dasharray="5,3"/>
+              <!-- Seient i fletxa de càrrega -->
+              <rect x="132" y="128" width="96" height="10" rx="4" fill="#2563eb"/>
+              <path d="M180 142 L180 162 M174 156 L180 164 L186 156" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Etiquetes numerades -->
+              <circle cx="122" cy="86" r="12" fill="#f59e0b"/><text x="122" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">1</text>
+              <circle cx="180" cy="20" r="12" fill="#2563eb"/><text x="180" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">2</text>
+              <circle cx="310" cy="105" r="12" fill="#10b981"/><text x="310" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">4</text>
+            </svg>
+          </div>
+        `;
+      }
+      if (type === 'beam') {
+        return `
+          <div class="mb-4 p-3 bg-white rounded-xl border border-slate-200 grid grid-cols-2 gap-4 max-w-md mx-auto">
+            <div class="text-center">
+              <div class="text-xs font-bold text-slate-500 mb-1">Opció A · Plana</div>
+              <svg viewBox="0 0 140 85" class="w-full h-20">
+                <polygon points="15,75 25,55 35,75" fill="#64748b"/>
+                <polygon points="105,75 115,55 125,75" fill="#64748b"/>
+                <rect x="20" y="45" width="100" height="10" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+                <path d="M70 15 L70 40 M64 33 L70 41 L76 33" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-slate-500 mb-1">Opció B · De cantell</div>
+              <svg viewBox="0 0 140 85" class="w-full h-20">
+                <polygon points="15,75 25,55 35,75" fill="#64748b"/>
+                <polygon points="105,75 115,55 125,75" fill="#64748b"/>
+                <rect x="20" y="31" width="100" height="24" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+                <path d="M70 6 L70 27 M64 20 L70 28 L76 20" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderQuizSection(blocId) {
+      const questions = QUIZ_DATA[blocId] || [];
+      return `
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex items-center justify-between mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Preguntes Tipus Test (Estil Examen)</h3>
+                <p class="text-xs text-slate-500">Selecciona la resposta correcta (+10 punts per cada encert)</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              ${questions.filter(q => state.quizAnswers[q.id] === q.correct).length} / ${questions.length} encerts
+            </span>
+          </div>
+
+          <div class="space-y-6">
+            ${questions.map(q => {
+              const userAns = state.quizAnswers[q.id];
+              const hasAnswered = userAns !== undefined;
+              const isCorrect = userAns === q.correct;
+
+              return `
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="font-bold text-slate-900 text-sm sm:text-base mb-3.5">${q.question}</p>
+                  ${q.diagram ? renderQuizDiagram(q.diagram) : ''}
+                  <div class="grid grid-cols-1 gap-2.5">
+                    ${q.options.map((opt, idx) => {
+                      let btnStyle = 'bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-slate-700';
+                      let badgeStyle = 'bg-slate-100 text-slate-600';
+                      let iconHtml = '';
+
+                      if (hasAnswered) {
+                        if (idx === q.correct) {
+                          btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-1 ring-emerald-500';
+                          badgeStyle = 'bg-emerald-600 text-white';
+                          iconHtml = '<i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>';
+                        } else if (idx === userAns) {
+                          btnStyle = 'bg-rose-50 border-rose-400 text-rose-950';
+                          badgeStyle = 'bg-rose-600 text-white';
+                          iconHtml = '<i data-lucide="x" class="w-4 h-4 text-rose-600 shrink-0"></i>';
+                        } else {
+                          btnStyle = 'bg-white/60 border-slate-200 text-slate-400 opacity-75';
+                        }
+                      }
+
+                      const letters = ['A', 'B', 'C', 'D'];
+                      return `
+                        <button onclick="answerQuiz('${q.id}', ${idx})"
+                          class="w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnStyle}">
+                          <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeStyle}">
+                              ${letters[idx]}
+                            </span>
+                            <span class="text-xs sm:text-sm">${opt}</span>
+                          </div>
+                          ${iconHtml}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${hasAnswered ? `
+                    <div class="mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm flex items-start gap-2.5 ${
+                      isCorrect
+                        ? 'bg-emerald-100/70 text-emerald-900 border border-emerald-200'
+                        : 'bg-amber-100/80 text-amber-950 border border-amber-200'
+                    }">
+                      <i data-lucide="${isCorrect ? 'sparkles' : 'info'}" class="w-5 h-5 shrink-0 mt-0.5 ${isCorrect ? 'text-emerald-600' : 'text-amber-600'}"></i>
+                      <div>
+                        <span class="font-extrabold">${isCorrect ? 'Molt bé! (+10 punts)' : 'Revisa el raonament:'}</span>
+                        <span>${q.explanation}</span>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      state.quizAnswers[qId] = optionIdx;
+      saveState();
+      renderCurrentView();
+    }
+
+    function renderOpenQuestionsSection(blocId) {
+      const questions = OPEN_QUESTIONS[blocId] || [];
+      return `
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex items-center gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+              <i data-lucide="pen-tool" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Preguntes Obertes de Raonament</h3>
+              <p class="text-xs text-slate-500">Redacta la teva justificació fent servir el vocabulari tècnic clau (fins a +20 punts)</p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            ${questions.map(oq => {
+              const saved = state.openAnswers[oq.id] || { text: '', score: 0, evaluated: false, matched: [] };
+              return `
+                <div class="p-4 sm:p-5 rounded-xl bg-amber-50/40 border border-amber-200/80">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">${oq.title}</span>
+                    ${saved.evaluated ? `
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold font-mono-tech ${
+                        saved.score >= 15 ? 'bg-emerald-100 text-emerald-800' : saved.score >= 10 ? 'bg-amber-200 text-amber-900' : 'bg-rose-100 text-rose-800'
+                      }">
+                        Puntuació: ${saved.score} / 20 pts
+                      </span>
+                    ` : ''}
+                  </div>
+                  <p class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">${oq.prompt}</p>
+                  <p class="text-xs text-slate-500 italic mb-3">${oq.hint}</p>
+
+                  <textarea id="textarea_${oq.id}" rows="3"
+                    placeholder="Escriu aquí la teva resposta raonada..."
+                    class="w-full p-3.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition"
+                  >${saved.text}</textarea>
+
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="evaluateOpenQuestion('${blocId}', '${oq.id}')"
+                      class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                      <i data-lucide="check-square" class="w-4 h-4 text-amber-400"></i>
+                      Corregir resposta
+                    </button>
+                    <span class="text-[11px] text-slate-500">El sistema detecta el vocabulari tècnic i et mostra la resposta model.</span>
+                  </div>
+
+                  ${saved.evaluated ? `
+                    <div class="mt-4 p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+                      <div>
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">Paraules clau tècniques detectades (${saved.matched.length}/${oq.keywords.length}):</div>
+                        <div class="flex flex-wrap gap-1.5">
+                          ${oq.keywords.map(kw => {
+                            const found = saved.matched.includes(kw.word);
+                            return `
+                              <span class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 ${
+                                found
+                                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                                  : 'bg-slate-100 text-slate-500 border border-slate-200'
+                              }">
+                                <i data-lucide="${found ? 'check' : 'minus'}" class="w-3 h-3"></i>
+                                ${kw.label}
+                              </span>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+
+                      <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        <div class="font-extrabold text-blue-900 mb-1 flex items-center gap-1.5">
+                          <i data-lucide="book-open-check" class="w-4 h-4 text-blue-600"></i>
+                          Resposta Model del Solucionari:
+                        </div>
+                        <p>${oq.modelAnswer}</p>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,;:!?()'"·-]/g, ' ');
+    }
+
+    function evaluateOpenQuestion(blocId, oqId) {
+      const textarea = document.getElementById('textarea_' + oqId);
+      const rawText = textarea ? textarea.value.trim() : '';
+      const oq = OPEN_QUESTIONS[blocId].find(item => item.id === oqId);
+      if (!oq) return;
+
+      const clean = normalizeText(rawText);
+      const matched = [];
+
+      const synonyms = {
+        'aplicacio': ['aplicacio', 'origen', 'comenca'],
+        'direccio': ['direccio', 'linia', 'recta', 'horitzontal', 'vertical'],
+        'sentit': ['sentit', 'fletxa', 'apunta', 'dreta', 'esquerra'],
+        'modul': ['modul', 'valor', 'newtons', 'intensitat', 'llargada'],
+        'equilibri': ['equilibri', 'repos', 'anulen', '0 n', 'zero', 'cancel'],
+        'superior': ['superior', 'dalt', 'amunt', 'sobre'],
+        'compressio': ['compressio', 'comprimeix', 'escurca', 'aixafa'],
+        'inferior': ['inferior', 'baix', 'sota', 'avall'],
+        'traccio': ['traccio', 'estira', 'allarga'],
+        'acer': ['acer', 'malla', 'malles', 'ferro', 'barres'],
+        'cantell': ['cantell', 'vertical', 'perfil', 'alcada', 'gruix'],
+        'deformi': ['deformi', 'deformacio', 'corbi', 'flexio', 'fletxa'],
+        'resistent': ['resistent', 'resistencia', 'trencar', 'trenca'],
+        'rigid': ['rigid', 'rigida', 'rigidesa', 'deforma'],
+        'puntal': ['puntal', 'diagonal', 'cartela', 'esquadra', 'triangle'],
+        'tirant': ['tirant', 'tensor', 'cable', 'corda'],
+        'base': ['base', 'fonament', 'ancoratge', 'clavar', 'contrapes', 'ampla'],
+        'fonaments': ['fonament', 'fonaments', 'llosa', 'terra', 'reparteix'],
+        'arc': ['arc', 'arcs', 'catenari', 'catenaris', 'dovella', 'dovelles', 'volta']
+      };
+
+      oq.keywords.forEach(kw => {
+        const candidates = synonyms[kw.word] || [kw.word];
+        const isPresent = candidates.some(cand => clean.includes(cand));
+        if (isPresent) {
+          matched.push(kw.word);
+        }
+      });
+
+      let score = 0;
+      if (rawText.length >= 8) {
+        const ratio = matched.length / oq.keywords.length;
+        score = Math.round(ratio * 20);
+        if (score === 0 && rawText.length >= 20) score = 4;
+      }
+
+      state.openAnswers[oqId] = {
+        text: rawText,
+        score,
+        evaluated: true,
+        matched
+      };
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 5. BLOC 1: FORCES, SIMULADOR DE VECTORS I LLEIS DE NEWTON
+    // =========================================================================
+    let vecSim = {
+      mode: 'same', // 'same' | 'opp' | 'perp'
+      f1: 30,
+      f2: 40
+    };
+
+    const VECTOR_PRACTICE_ITEMS = [
+      { id: 0, text: 'Cas A · Mateixa direcció i mateix sentit: F₁ = 30 N (dreta) i F₂ = 40 N (dreta)', mod: '70 N', dir: 'Cap a la dreta (se sumen)' },
+      { id: 1, text: 'Cas B · Sentit contrari: F₁ = 60 N (esquerra) i F₂ = 20 N (dreta)', mod: '40 N', dir: 'Cap a l’esquerra (es resten)' },
+      { id: 2, text: 'Cas C · Forces oposades iguals: F₁ = 30 N (avall) i F₂ = 30 N (amunt)', mod: '0 N', dir: 'En equilibri (s’anul·len)' },
+      { id: 3, text: 'Cas D · Forces perpendiculars (barca): F₁ = 30 N (dreta) i F₂ = 40 N (amunt)', mod: '50 N', dir: 'Inclinada amunt i a la dreta (Pitàgores)' }
+    ];
+
+    function renderBloc1() {
+      const modOptions = ['0 N', '10 N', '40 N', '50 N', '70 N'];
+      const dirOptions = [
+        'Cap a la dreta (se sumen)',
+        'Cap a l’esquerra (es resten)',
+        'En equilibri (s’anul·len)',
+        'Inclinada amunt i a la dreta (Pitàgores)'
+      ];
+
+      let frVal = 0;
+      let frDesc = '';
+      if (vecSim.mode === 'same') {
+        frVal = vecSim.f1 + vecSim.f2;
+        frDesc = `Mateixa direcció i sentit: Fʀ = ${vecSim.f1} + ${vecSim.f2} = ${frVal} N cap a la dreta`;
+      } else if (vecSim.mode === 'opp') {
+        frVal = Math.abs(vecSim.f1 - vecSim.f2);
+        frDesc = vecSim.f1 === vecSim.f2
+          ? `Forces oposades iguals: Fʀ = ${vecSim.f1} − ${vecSim.f2} = 0 N (Equilibri!)`
+          : `Sentits contraris: Fʀ = |${vecSim.f1} − ${vecSim.f2}| = ${frVal} N cap a la ${vecSim.f1 > vecSim.f2 ? 'dreta (F₁)' : 'esquerra (F₂)'}`;
+      } else {
+        frVal = Math.round(Math.hypot(vecSim.f1, vecSim.f2));
+        frDesc = `Forces perpendiculars (regla del paral·lelogram): Fʀ = √(${vecSim.f1}² + ${vecSim.f2}²) ≈ ${frVal} N`;
+      }
+
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600 bg-orange-100 px-3 py-1 rounded-full">Bloc 1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Forces, vectors i primera llei de Newton</h2>
+          <p class="text-sm text-slate-600 mt-1">Una força és una acció capaç de deformar un cos o modificar-ne l'estat de repòs o moviment. Es mesura en Newtons (N) amb un dinamòmetre.</p>
+        </div>
+
+        <!-- Simulador interactiu de Vectors Força -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+                <i data-lucide="move-right" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Simulador Interactiu · Vectors Força (Escala: 1 quadre = 10 N)</h3>
+                <p class="text-xs text-slate-500">Modifica el cas i el mòdul de F₁ i F₂ per observar com es calcula la força resultant Fʀ</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono-tech font-bold px-3 py-1 rounded-full bg-slate-900 text-amber-400">
+              Fʀ = ${frVal} N
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-3">
+              <canvas id="vector-canvas" class="w-full rounded-xl bg-white border border-slate-200" height="250"></canvas>
+              <div class="mt-2.5 text-center text-xs sm:text-sm font-bold text-slate-800 bg-amber-50 border border-amber-200 rounded-xl py-2 px-3">
+                ${frDesc}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div>
+                <label class="text-xs font-extrabold uppercase text-slate-500 block mb-2">Situació de les forces</label>
+                <div class="grid grid-cols-1 gap-2">
+                  <button onclick="setVecParam('mode', 'same')" class="px-3.5 py-2 rounded-xl text-xs font-bold border text-left transition ${vecSim.mode === 'same' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                    1. Mateixa direcció i mateix sentit
+                  </button>
+                  <button onclick="setVecParam('mode', 'opp')" class="px-3.5 py-2 rounded-xl text-xs font-bold border text-left transition ${vecSim.mode === 'opp' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                    2. Mateixa direcció i sentit contrari
+                  </button>
+                  <button onclick="setVecParam('mode', 'perp')" class="px-3.5 py-2 rounded-xl text-xs font-bold border text-left transition ${vecSim.mode === 'perp' ? 'bg-slate-900 text-amber-400 border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                    3. Forces perpendiculars (90°)
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+                <div class="flex justify-between text-xs font-bold text-rose-800 mb-1">
+                  <span>Força F₁ (vermell)</span>
+                  <span class="font-mono-tech">${vecSim.f1} N (${vecSim.f1 / 10} quadres)</span>
+                </div>
+                <input type="range" min="10" max="60" step="10" value="${vecSim.f1}" oninput="setVecParam('f1', Number(this.value))" class="w-full accent-rose-600">
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200">
+                <div class="flex justify-between text-xs font-bold text-blue-800 mb-1">
+                  <span>Força F₂ (blau)</span>
+                  <span class="font-mono-tech">${vecSim.f2} N (${vecSim.f2 / 10} quadres)</span>
+                </div>
+                <input type="range" min="10" max="60" step="10" value="${vecSim.f2}" oninput="setVecParam('f2', Number(this.value))" class="w-full accent-blue-600">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activitat Interactiva: Càlcul de la Força Resultant (+20 pts) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat Interactiva · Calcula la Força Resultant (Fʀ)</h3>
+                <p class="text-xs text-slate-500">Completa els 4 casos de la fitxa de vectors per sumar +20 punts (5 pts cada cas)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+              ${state.b1VectorsScore || 0} / 20 pts
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs font-extrabold uppercase text-slate-500">
+                  <th class="py-3 px-3">Situació</th>
+                  <th class="py-3 px-3">Mòdul Fʀ</th>
+                  <th class="py-3 px-3">Sentit / Estat</th>
+                  <th class="py-3 px-3 text-center">Estat</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                ${VECTOR_PRACTICE_ITEMS.map(item => {
+                  const sel = state.b1VectorsAnswers[item.id] || { mod: '', dir: '' };
+                  const isOk = sel.mod === item.mod && sel.dir === item.dir;
+                  const isAttempted = sel.mod !== '' && sel.dir !== '';
+
+                  return `
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-3 px-3 font-semibold text-slate-800">${item.text}</td>
+                      <td class="py-3 px-3">
+                        <select onchange="updateVectorPractice(${item.id}, 'mod', this.value)"
+                          class="w-full p-2 rounded-lg border text-xs sm:text-sm bg-white ${sel.mod === item.mod ? 'border-emerald-400 bg-emerald-50/40 font-semibold' : 'border-slate-300'}">
+                          <option value="">-- Mòdul --</option>
+                          ${modOptions.map(opt => `<option value="${opt}" ${sel.mod === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="py-3 px-3">
+                        <select onchange="updateVectorPractice(${item.id}, 'dir', this.value)"
+                          class="w-full p-2 rounded-lg border text-xs sm:text-sm bg-white ${sel.dir === item.dir ? 'border-emerald-400 bg-emerald-50/40 font-semibold' : 'border-slate-300'}">
+                          <option value="">-- Sentit / Estat --</option>
+                          ${dirOptions.map(opt => `<option value="${opt}" ${sel.dir === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="py-3 px-3 text-center">
+                        ${isOk
+                          ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correcte</span>'
+                          : isAttempted
+                            ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700"><i data-lucide="x" class="w-3.5 h-3.5"></i> Revisa</span>'
+                            : '<span class="text-slate-400 text-xs">Pendent</span>'
+                        }
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc1')}
+        ${renderOpenQuestionsSection('bloc1')}
+      `;
+    }
+
+    function setVecParam(param, val) {
+      vecSim[param] = val;
+      renderCurrentView();
+    }
+
+    function drawVectorCanvas() {
+      const canvas = document.getElementById('vector-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(320, rect.width - 24);
+      const W = canvas.width;
+      const H = canvas.height;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      const step = 22;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      const ox = vecSim.mode === 'same' ? Math.round(W * 0.18) : vecSim.mode === 'perp' ? Math.round(W * 0.28) : Math.round(W * 0.5);
+      const oy = vecSim.mode === 'perp' ? Math.round(H * 0.78) : Math.round(H * 0.52);
+
+      function drawArrow(x1, y1, x2, y2, color, width, label, offsetLabelY) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const angle = Math.atan2(dy, dx);
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        const head = 10;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+
+        if (label) {
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText(label, (x1 + x2) / 2 - 12, (y1 + y2) / 2 + (offsetLabelY || -10));
+        }
+      }
+
+      const len1 = (vecSim.f1 / 10) * step;
+      const len2 = (vecSim.f2 / 10) * step;
+
+      if (vecSim.mode === 'same') {
+        drawArrow(ox, oy - 14, ox + len1, oy - 14, '#e11d48', 4, `F₁ (${vecSim.f1} N)`, -10);
+        drawArrow(ox + len1, oy - 14, ox + len1 + len2, oy - 14, '#2563eb', 4, `F₂ (${vecSim.f2} N)`, -10);
+        drawArrow(ox, oy + 20, ox + len1 + len2, oy + 20, '#059669', 5, `Fʀ = ${vecSim.f1 + vecSim.f2} N`, 18);
+      } else if (vecSim.mode === 'opp') {
+        drawArrow(ox, oy - 16, ox + len1, oy - 16, '#e11d48', 4, `F₁ (${vecSim.f1} N)`, -10);
+        drawArrow(ox, oy + 4, ox - len2, oy + 4, '#2563eb', 4, `F₂ (${vecSim.f2} N)`, -10);
+        const diff = vecSim.f1 - vecSim.f2;
+        if (diff !== 0) {
+          const rLen = (diff / 10) * step;
+          drawArrow(ox, oy + 30, ox + rLen, oy + 30, '#059669', 5, `Fʀ = ${Math.abs(diff)} N`, 18);
+        }
+      } else {
+        drawArrow(ox, oy, ox + len1, oy, '#e11d48', 4, `F₁ (${vecSim.f1} N)`, 18);
+        drawArrow(ox, oy, ox, oy - len2, '#2563eb', 4, `F₂ (${vecSim.f2} N)`, -6);
+        // Paral·lelogram discontinu
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(ox + len1, oy);
+        ctx.lineTo(ox + len1, oy - len2);
+        ctx.lineTo(ox, oy - len2);
+        ctx.stroke();
+        ctx.restore();
+        const fr = Math.round(Math.hypot(vecSim.f1, vecSim.f2));
+        drawArrow(ox, oy, ox + len1, oy - len2, '#059669', 5, `Fʀ ≈ ${fr} N`, -10);
+      }
+
+      // Punt d'aplicació O
+      ctx.beginPath();
+      ctx.arc(ox, oy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.font = 'bold 12px JetBrains Mono, monospace';
+      ctx.fillText('O', ox - 14, oy + 4);
+    }
+
+    function updateVectorPractice(id, field, value) {
+      if (!state.b1VectorsAnswers[id]) {
+        state.b1VectorsAnswers[id] = { mod: '', dir: '' };
+      }
+      state.b1VectorsAnswers[id][field] = value;
+
+      let correct = 0;
+      VECTOR_PRACTICE_ITEMS.forEach(item => {
+        const s = state.b1VectorsAnswers[item.id];
+        if (s && s.mod === item.mod && s.dir === item.dir) correct++;
+      });
+      state.b1VectorsScore = correct * 5;
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 6. BLOC 2: ELS 5 ESFORÇOS ESTRUCTURALS I LA FLEXIÓ
+    // =========================================================================
+    const EFFORTS_INFO = {
+      traccio: {
+        name: 'Tracció',
+        effect: 'Estirar / Allargar',
+        color: 'emerald',
+        def: 'Dues forces oposades actuen sobre un cos i tendeixen a estirar-lo o allargar-lo.',
+        examples: 'Cables d’un pont penjant, corda d’un pou, cadena d’un gronxador, fil d’una làmpada.',
+        svg: `
+          <svg viewBox="0 0 320 110" class="w-full h-28">
+            <rect x="95" y="38" width="130" height="34" rx="6" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="3"/>
+            <path d="M85 55 L30 55 M40 48 L28 55 L40 62" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M235 55 L290 55 M280 48 L292 55 L280 62" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <text x="160" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Les fibres s’estiren cap a fora</text>
+          </svg>
+        `
+      },
+      compressio: {
+        name: 'Compressió',
+        effect: 'Aixafar / Escurçar',
+        color: 'blue',
+        def: 'Dues forces oposades empenyen l’objecte cap endins i tendeixen a aixafar-lo o escurçar-lo. Si és llarg i prim pot patir vinclament.',
+        examples: 'Pilars i columnes d’un edifici, potes d’una cadira, sola de les sabates.',
+        svg: `
+          <svg viewBox="0 0 320 110" class="w-full h-28">
+            <rect x="95" y="38" width="130" height="34" rx="6" fill="#3b82f6" fill-opacity="0.2" stroke="#2563eb" stroke-width="3"/>
+            <path d="M30 55 L85 55 M75 48 L87 55 L75 62" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M290 55 L235 55 M245 48 L233 55 L245 62" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <text x="160" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">Les forces aixafen el material cap endins</text>
+          </svg>
+        `
+      },
+      flexio: {
+        name: 'Flexió',
+        effect: 'Corbar / Doblegar',
+        color: 'amber',
+        def: 'Les forces actuen perpendicularment a l’eix longitudinal i tendeixen a corbar la peça. Combina compressió a dalt i tracció a baix!',
+        examples: 'Bigues d’un edifici, prestatge amb llibres, trampolí, tauler d’un pont.',
+        svg: `
+          <svg viewBox="0 0 320 115" class="w-full h-28">
+            <polygon points="45,92 58,72 71,92" fill="#64748b"/>
+            <polygon points="249,92 262,72 275,92" fill="#64748b"/>
+            <path d="M45 50 Q160 78 275 50 L275 68 Q160 96 45 68 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#d97706" stroke-width="3"/>
+            <path d="M160 12 L160 44 M153 36 L160 45 L167 36" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <text x="160" y="106" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Dalt: Compressió · Baix: Tracció</text>
+          </svg>
+        `
+      },
+      torsio: {
+        name: 'Torsió',
+        effect: 'Girar / Retorçar',
+        color: 'purple',
+        def: 'Aplicació de dues forces en sentits oposats que tendeixen a girar o retorçar un cos sobre el seu eix.',
+        examples: 'Escórrer un drap moll, girar una clau al pany, collar amb un tornavís, eix d’un motor.',
+        svg: `
+          <svg viewBox="0 0 320 110" class="w-full h-28">
+            <rect x="85" y="42" width="150" height="26" rx="6" fill="#a855f7" fill-opacity="0.2" stroke="#9333ea" stroke-width="3"/>
+            <path d="M72 30 C52 45 52 68 72 82" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M67 74 L74 83 L63 84" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M248 82 C268 68 268 45 248 30" stroke="#dc2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M253 38 L246 29 L257 28" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="160" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#6b21a8">Girs oposats que retorcen la peça</text>
+          </svg>
+        `
+      },
+      cisallament: {
+        name: 'Cisallament (Tallant)',
+        effect: 'Tallar',
+        color: 'rose',
+        def: 'Dues forces oposades i molt properes actuen en una mateixa secció intentant tallar o lliscar una part respecte a l’altra.',
+        examples: 'Tisores tallant paper, guillotina, alicates de tall, pern o rebló aguantant dues plaques.',
+        svg: `
+          <svg viewBox="0 0 320 110" class="w-full h-28">
+            <rect x="85" y="42" width="73" height="28" rx="4" fill="#f43f5e" fill-opacity="0.2" stroke="#e11d48" stroke-width="3"/>
+            <rect x="162" y="46" width="73" height="28" rx="4" fill="#f43f5e" fill-opacity="0.2" stroke="#e11d48" stroke-width="3"/>
+            <path d="M148 12 L148 38 M142 31 L148 39 L154 31" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M172 100 L172 76 M166 83 L172 75 L178 83" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="160" y="103" text-anchor="middle" font-size="11" font-weight="bold" fill="#9f1239">Forces oposades molt properes intenten tallar</text>
+          </svg>
+        `
+      }
+    };
+
+    const EFFORT_CLASSIFY_ITEMS = [
+      { id: 0, obj: '1. La corda que subjecta una galleda dins d’un pou', answer: 'Tracció' },
+      { id: 1, obj: '2. Un pilar de formigó que sosté la planta superior d’un edifici', answer: 'Compressió' },
+      { id: 2, obj: '3. Un prestatge carregat de llibres pesants al mig', answer: 'Flexió' },
+      { id: 3, obj: '4. Una clau mentre la fem girar per obrir un pany', answer: 'Torsió' },
+      { id: 4, obj: '5. Un full de cartolina quan el tallem amb unes tisores', answer: 'Cisallament' }
+    ];
+
+    function renderBloc2() {
+      const selKey = state.b2SelectedEffort || 'traccio';
+      const info = EFFORTS_INFO[selKey];
+      const effortOpts = ['Tracció', 'Compressió', 'Flexió', 'Torsió', 'Cisallament'];
+
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700 bg-cyan-100 px-3 py-1 rounded-full">Bloc 2</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Els 5 esforços estructurals i la flexió</h2>
+          <p class="text-sm text-slate-600 mt-1">Un esforç és la força interna a la qual és sotmesa una peça en una secció determinada. Explora els 5 tipus i classifica situacions reals.</p>
+        </div>
+
+        <!-- Explorador visual dels 5 esforços -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Laboratori Visual · Els 5 tipus d'esforç</h3>
+                <p class="text-xs text-slate-500">Fes clic sobre cada esforç per veure com actuen les forces, l'efecte i els exemples</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${Object.entries(EFFORTS_INFO).map(([k, val]) => `
+              <button onclick="selectEffort('${k}')"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                  k === selKey ? 'bg-slate-900 text-amber-400 border-slate-900 shadow' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }">
+                ${val.name}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div class="md:col-span-5 bg-white rounded-xl p-4 border border-slate-200">
+              ${info.svg}
+            </div>
+            <div class="md:col-span-7 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="text-xl font-extrabold text-slate-900">${info.name}</h4>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                  Efecte: ${info.effect}
+                </span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">${info.def}</p>
+              <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+                <span class="font-extrabold text-slate-800">Exemples quotidians:</span> ${info.examples}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activitat Interactiva: Identifica l'esforç (+20 pts) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat Interactiva · Identifica l'esforç</h3>
+                <p class="text-xs text-slate-500">Relaciona cada objecte o situació amb l'esforç principal que suporta (+4 pts cadascun)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 border border-cyan-200">
+              ${state.b2ClassifyScore || 0} / 20 pts
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            ${EFFORT_CLASSIFY_ITEMS.map(item => {
+              const chosen = state.b2ClassifyAnswers[item.id] || '';
+              const isOk = chosen === item.answer;
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border ${isOk ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'}">
+                  <span class="font-semibold text-sm text-slate-800">${item.obj}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <select onchange="updateEffortClassify(${item.id}, this.value)"
+                      class="p-2 rounded-lg border text-xs sm:text-sm bg-white ${isOk ? 'border-emerald-500 font-bold text-emerald-900' : 'border-slate-300'}">
+                      <option value="">-- Tria esforç --</option>
+                      ${effortOpts.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                    </select>
+                    ${chosen ? (isOk
+                      ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>'
+                      : '<i data-lucide="x" class="w-5 h-5 text-rose-500"></i>') : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc2')}
+        ${renderOpenQuestionsSection('bloc2')}
+      `;
+    }
+
+    function selectEffort(key) {
+      state.b2SelectedEffort = key;
+      saveState();
+      renderCurrentView();
+    }
+
+    function updateEffortClassify(id, val) {
+      state.b2ClassifyAnswers[id] = val;
+      let ok = 0;
+      EFFORT_CLASSIFY_ITEMS.forEach(item => {
+        if (state.b2ClassifyAnswers[item.id] === item.answer) ok++;
+      });
+      state.b2ClassifyScore = ok * 4;
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 7. BLOC 3: PROPIETATS MECÀNIQUES I FORMA DE LES BIGUES
+    // =========================================================================
+    const PROPS_ITEMS = [
+      { id: 0, desc: 'Capacitat de suportar esforços sense deformar-se excessivament ni trencar-se.', answer: 'Resistència' },
+      { id: 1, desc: 'Propietat de suportar cops o xocs sense trencar-se (ex. cap d’un martell d’acer).', answer: 'Tenacitat' },
+      { id: 2, desc: 'Propietat contrària a la tenacitat: es trenca fàcilment en rebre un cop (ex. vidre).', answer: 'Fragilitat' },
+      { id: 3, desc: 'Recuperar la forma original després de deixar d’aplicar un esforç (ex. goma o molla).', answer: 'Elasticitat' },
+      { id: 4, desc: 'Adquirir deformacions permanents sense trencar-se (ex. argila o plastilina).', answer: 'Plasticitat' }
+    ];
+
+    function renderBloc3() {
+      const propOpts = ['Resistència', 'Tenacitat', 'Fragilitat', 'Elasticitat', 'Plasticitat'];
+
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">Bloc 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Propietats mecàniques i forma de les bigues</h2>
+          <p class="text-sm text-slate-600 mt-1">La resistència d'una peça depèn del material, les dimensions, la forma (perfils) i el tipus d'esforç. Repassa les definicions d'examen!</p>
+        </div>
+
+        <!-- Activitat Interactiva: Completa les definicions (+20 pts) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat Interactiva · Propietats mecàniques (Exercici d'examen)</h3>
+                <p class="text-xs text-slate-500">Assigna cada definició amb la propietat mecànica correcta (+4 pts cada encert)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              ${state.b3PropsScore || 0} / 20 pts
+            </span>
+          </div>
+
+          <div class="space-y-3 mb-5">
+            ${PROPS_ITEMS.map(item => {
+              const chosen = state.b3PropsAnswers[item.id] || '';
+              const isOk = chosen === item.answer;
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border ${isOk ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'}">
+                  <span class="text-sm font-medium text-slate-800">${item.desc}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <select onchange="updatePropAnswer(${item.id}, this.value)"
+                      class="p-2 rounded-lg border text-xs sm:text-sm bg-white ${isOk ? 'border-emerald-500 font-bold text-emerald-900' : 'border-slate-300'}">
+                      <option value="">-- Propietat --</option>
+                      ${propOpts.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                    </select>
+                    ${chosen ? (isOk
+                      ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>'
+                      : '<i data-lucide="x" class="w-5 h-5 text-rose-500"></i>') : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Recordatori visual de perfils -->
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs sm:text-sm text-indigo-950 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+            <i data-lucide="info" class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5"></i>
+            <div>
+              <strong>Recordatori clau:</strong> No confonguis <strong>duresa</strong> (oposició a ser ratllat/tallat, ex. diamant) amb <strong>tenacitat</strong> (resistir cops). De la <strong>plasticitat</strong> en deriven la <em>ductilitat</em> (fer fils) i la <em>mal·leabilitat</em> (fer làmines).
+            </div>
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc3')}
+        ${renderOpenQuestionsSection('bloc3')}
+      `;
+    }
+
+    function updatePropAnswer(id, val) {
+      state.b3PropsAnswers[id] = val;
+      let ok = 0;
+      PROPS_ITEMS.forEach(item => {
+        if (state.b3PropsAnswers[item.id] === item.answer) ok++;
+      });
+      state.b3PropsScore = ok * 4;
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 8. BLOC 4: ESTABILITAT, CENTRE DE GRAVETAT I TRIANGULACIÓ
+    // =========================================================================
+    let stabSim = {
+      wideBase: false,
+      lowCdg: false,
+      tilt: 12,
+      triangulated: false
+    };
+
+    const SUPPORT_SOLUTIONS = [
+      { id: 'puntal', label: '1. Afegir un puntal / cartela diagonal a sota (forma un triangle a compressió)', correct: true },
+      { id: 'tirant', label: '2. Col·locar un tirant o tensor superior lligat al màstil/paret (a tracció)', correct: true },
+      { id: 'base', label: '3. Ampliar la base, posar un contrapès o clavar-la amb fonaments a terra', correct: true },
+      { id: 'alta', label: '4. Fer la columna molt més alta i estreta per reduir el contacte amb terra', correct: false },
+      { id: 'sense_suport', label: '5. Allargar el braç horitzontal sense cap reforç diagonal', correct: false }
+    ];
+
+    function renderBloc4() {
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full">Bloc 4</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Estabilitat, centre de gravetat i triangulació</h2>
+          <p class="text-sm text-slate-600 mt-1">Una estructura ha de ser <strong>resistent</strong>, <strong>rígida</strong> i <strong>estable</strong>. Experimenta amb el centre de gravetat i la triangulació!</p>
+        </div>
+
+        <!-- Simuladors de Centre de Gravetat i Triangulació -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                <i data-lucide="scale" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Simuladors · Quan bolca una estructura i per què triangulem?</h3>
+                <p class="text-xs text-slate-500">Prova d'inclinar la torre i comprova si la vertical del Centre de Gravetat (CdG) cau dins la base</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Simulador 1: Estabilitat i CdG -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <h4 class="font-extrabold text-sm text-slate-900 mb-3 flex items-center gap-2">
+                <i data-lucide="triangle" class="w-4 h-4 text-purple-600"></i>
+                Simulador A · Centre de Gravetat (CdG) i Base
+              </h4>
+              <canvas id="stability-canvas" class="w-full rounded-xl bg-white border border-slate-200 mb-3" height="210"></canvas>
+
+              <div class="space-y-2.5">
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                    <span>Inclinació lateral</span>
+                    <span class="font-mono-tech">${stabSim.tilt}°</span>
+                  </div>
+                  <input type="range" min="0" max="35" step="1" value="${stabSim.tilt}" oninput="setStabParam('tilt', Number(this.value))" class="w-full accent-purple-600">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="setStabParam('wideBase', !stabSim.wideBase)" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold border transition ${stabSim.wideBase ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}">
+                    ${stabSim.wideBase ? '✓ Base ampla activada' : '+ Eixamplar base'}
+                  </button>
+                  <button onclick="setStabParam('lowCdg', !stabSim.lowCdg)" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold border transition ${stabSim.lowCdg ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}">
+                    ${stabSim.lowCdg ? '✓ CdG baix (contrapès)' : '+ Baixar CdG'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulador 2: Triangulació -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+              <div>
+                <h4 class="font-extrabold text-sm text-slate-900 mb-3 flex items-center gap-2">
+                  <i data-lucide="sliders" class="w-4 h-4 text-purple-600"></i>
+                  Simulador B · Quadrat deformable vs Triangulació
+                </h4>
+                <canvas id="triangle-canvas" class="w-full rounded-xl bg-white border border-slate-200 mb-3" height="210"></canvas>
+              </div>
+              <div class="space-y-2.5">
+                <p class="text-xs text-slate-600">
+                  ${stabSim.triangulated
+                    ? '<strong class="text-emerald-700">Amb barra diagonal (2 triangles):</strong> L’estructura és completament <strong>rígida (indeformable)</strong> encara que rebi una força lateral.'
+                    : '<strong class="text-rose-700">Quadrat sense diagonal:</strong> Quan apliquem una força lateral al vèrtex superior, el quadrat <strong>es deforma</strong> fàcilment en un rombe!'}
+                </p>
+                <button onclick="setStabParam('triangulated', !stabSim.triangulated)"
+                  class="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm ${stabSim.triangulated ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-900 hover:bg-slate-800 text-amber-400'}">
+                  ${stabSim.triangulated ? '✓ Triangulada! (Clic per treure la diagonal)' : '+ Afegir barra diagonal (Triangular)'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activitat Interactiva: Reforç del Suport en L (+20 pts, directe d'examen) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                <i data-lucide="hammer" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat d'Examen · Com reforces aquest suport en L?</h3>
+                <p class="text-xs text-slate-500">Selecciona exactament les 3 solucions correctes per augmentar l'estabilitat i la rigidesa (+20 pts)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+              ${state.b4SupportScore || 0} / 20 pts
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-4 bg-slate-50 rounded-xl border border-slate-200 p-4 flex justify-center">
+              <svg viewBox="0 0 200 180" class="w-48 h-44">
+                <line x1="20" y1="155" x2="180" y2="155" stroke="#475569" stroke-width="3"/>
+                <rect x="65" y="45" width="16" height="110" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                <rect x="65" y="45" width="85" height="16" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                <path d="M138 15 L138 40 M132 33 L138 41 L144 33" stroke="#dc2626" stroke-width="3" fill="none"/>
+                <text x="148" y="25" font-size="13" font-weight="bold" fill="#dc2626">Q (Càrrega)</text>
+                ${state.b4SelectedSolutions.includes('puntal') ? '<line x1="81" y1="102" x2="122" y2="61" stroke="#059669" stroke-width="5"/>' : ''}
+                ${state.b4SelectedSolutions.includes('tirant') ? '<line x1="73" y1="22" x2="145" y2="45" stroke="#2563eb" stroke-width="3" stroke-dasharray="4,2"/><line x1="73" y1="18" x2="73" y2="45" stroke="#334155" stroke-width="4"/>' : ''}
+                ${state.b4SelectedSolutions.includes('base') ? '<rect x="42" y="145" width="62" height="10" rx="2" fill="#d97706"/>' : ''}
+              </svg>
+            </div>
+
+            <div class="md:col-span-8 space-y-2.5">
+              ${SUPPORT_SOLUTIONS.map(sol => {
+                const isSel = state.b4SelectedSolutions.includes(sol.id);
+                let style = isSel ? 'bg-purple-50 border-purple-500 text-purple-950 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+                if (state.b4SupportChecked && isSel) {
+                  style = sol.correct ? 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold' : 'bg-rose-50 border-rose-400 text-rose-950';
+                }
+                return `
+                  <button onclick="toggleSupportSolution('${sol.id}')"
+                    class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 transition ${style}">
+                    <span>${sol.label}</span>
+                    <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${isSel ? 'bg-purple-600 border-purple-600 text-white' : 'bg-white border-slate-300'}">
+                      ${isSel ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button onclick="checkSupportSolutions()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                  Comprovar les 3 solucions
+                </button>
+                ${state.b4SupportChecked ? `
+                  <span class="text-xs font-bold ${state.b4SupportScore === 20 ? 'text-emerald-700' : 'text-amber-700'}">
+                    ${state.b4SupportScore === 20 ? 'Perfecte! Has trobat les 3 opcions constructives (+20 pts).' : `Puntuació: ${state.b4SupportScore}/20 pts. Tria només les 3 opcions vàlides!`}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc4')}
+        ${renderOpenQuestionsSection('bloc4')}
+      `;
+    }
+
+    function setStabParam(param, val) {
+      stabSim[param] = val;
+      renderCurrentView();
+    }
+
+    function drawStabilityCanvas() {
+      const canvas = document.getElementById('stability-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(260, rect.width - 32);
+      const W = canvas.width;
+      const H = canvas.height;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      const groundY = H - 28;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, groundY, W, 28);
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
+
+      const baseW = stabSim.wideBase ? 110 : 54;
+      const towerH = 120;
+      const cdgFrac = stabSim.lowCdg ? 0.25 : 0.68; // fracció des de la base cap amunt
+      const cx = W / 2;
+      const pivotX = cx + baseW / 2;
+      const angleRad = (stabSim.tilt * Math.PI) / 180;
+
+      ctx.save();
+      ctx.translate(pivotX, groundY);
+      ctx.rotate(angleRad);
+
+      // Base i cos de l'estructura
+      ctx.fillStyle = '#cbd5e1';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.rect(-baseW, -towerH, baseW, towerH);
+      ctx.fill();
+      ctx.stroke();
+
+      if (stabSim.lowCdg) {
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(-baseW + 4, -26, baseW - 8, 22);
+      }
+
+      // Posició local del CdG
+      const cdgLocalX = -baseW / 2;
+      const cdgLocalY = -towerH * cdgFrac;
+      ctx.restore();
+
+      // Càlcul de la posició global del CdG
+      const cdgX = pivotX + cdgLocalX * Math.cos(angleRad) - cdgLocalY * Math.sin(angleRad);
+      const cdgY = groundY + cdgLocalX * Math.sin(angleRad) + cdgLocalY * Math.cos(angleRad);
+      const baseLeftX = pivotX - baseW * Math.cos(angleRad);
+      const isStable = cdgX >= Math.min(baseLeftX, pivotX) && cdgX <= Math.max(baseLeftX, pivotX);
+
+      // Línia vertical del pes des del CdG
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = isStable ? '#059669' : '#dc2626';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cdgX, cdgY);
+      ctx.lineTo(cdgX, groundY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Punt CdG
+      ctx.beginPath();
+      ctx.arc(cdgX, cdgY, 6, 0, Math.PI * 2);
+      ctx.fillStyle = isStable ? '#059669' : '#dc2626';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillStyle = isStable ? '#065f46' : '#991b1b';
+      ctx.fillText(isStable ? 'ESTABLE (Vertical dins la base)' : 'BOLCA! (Vertical fora de la base)', 12, 22);
+    }
+
+    function drawTriangleCanvas() {
+      const canvas = document.getElementById('triangle-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(260, rect.width - 32);
+      const W = canvas.width;
+      const H = canvas.height;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2;
+      const baseY = H - 30;
+      const side = 115;
+      const shift = stabSim.triangulated ? 0 : 34;
+
+      const xBL = cx - side / 2;
+      const xBR = cx + side / 2;
+      const xTL = xBL + shift;
+      const xTR = xBR + shift;
+      const topY = baseY - (stabSim.triangulated ? side : side - 8);
+
+      // Terra
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xBL - 30, baseY); ctx.lineTo(xBR + 50, baseY); ctx.stroke();
+
+      // Fletxa de força lateral
+      ctx.strokeStyle = '#dc2626';
+      ctx.fillStyle = '#dc2626';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xTL - 50, topY); ctx.lineTo(xTL - 10, topY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xTL - 10, topY); ctx.lineTo(xTL - 18, topY - 5); ctx.lineTo(xTL - 18, topY + 5); ctx.closePath(); ctx.fill();
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('F', xTL - 64, topY + 4);
+
+      // Barres del marc
+      ctx.strokeStyle = stabSim.triangulated ? '#059669' : '#334155';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(xBL, baseY); ctx.lineTo(xTL, topY);
+      ctx.lineTo(xTR, topY); ctx.lineTo(xBR, baseY);
+      ctx.closePath();
+      ctx.stroke();
+
+      if (stabSim.triangulated) {
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(xBL, baseY);
+        ctx.lineTo(xTR, topY);
+        ctx.stroke();
+      }
+
+      // Nodes / cargols
+      [[xBL, baseY], [xBR, baseY], [xTL, topY], [xTR, topY]].forEach(([px, py]) => {
+        ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a'; ctx.fill();
+      });
+    }
+
+    function toggleSupportSolution(id) {
+      const idx = state.b4SelectedSolutions.indexOf(id);
+      if (idx >= 0) {
+        state.b4SelectedSolutions.splice(idx, 1);
+      } else {
+        state.b4SelectedSolutions.push(id);
+      }
+      state.b4SupportChecked = false;
+      saveState();
+      renderCurrentView();
+    }
+
+    function checkSupportSolutions() {
+      const sel = state.b4SelectedSolutions;
+      const correctIds = SUPPORT_SOLUTIONS.filter(s => s.correct).map(s => s.id);
+      let pts = 0;
+      sel.forEach(id => {
+        if (correctIds.includes(id)) pts += 7;
+        else pts -= 5;
+      });
+      if (sel.length === 3 && sel.every(id => correctIds.includes(id))) pts = 20;
+      state.b4SupportScore = Math.max(0, Math.min(20, pts));
+      state.b4SupportChecked = true;
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 9. BLOC 5: TIPUS D'ESTRUCTURES, ELEMENTS I ARCS DE GAUDÍ
+    // =========================================================================
+    const STRUCT_CLASSIFY_ITEMS = [
+      { id: 0, item: '1. Torre metàl·lica d’alta tensió formada per barres triangulades', answer: 'D’armadura' },
+      { id: 1, item: '2. Piràmide de pedra amb molt de material i gairebé sense buits', answer: 'Massiva' },
+      { id: 2, item: '3. Carcassa exterior de plàstic d’una consola o casc de moto', answer: 'De carcassa' },
+      { id: 3, item: '4. Pont romà de pedra o porxo amb arcs de dovelles', answer: 'De voltes' },
+      { id: 4, item: '5. Pont penjant sostingut per cables d’acer lligats a torres', answer: 'Penjada' }
+    ];
+
+    function renderBloc5() {
+      const structOpts = ['Massiva', 'D’armadura', 'De carcassa', 'De voltes', 'Penjada'];
+
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">Bloc 5</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Tipus d'estructures, elements i arcs catenaris de Gaudí</h2>
+          <p class="text-sm text-slate-600 mt-1">Distingeix entre estructures naturals i artificials, identifica els elements constructius d'un edifici i descobreix l'enginy d'Antoni Gaudí.</p>
+        </div>
+
+        <!-- Targetes d'elements i Gaudí -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-3">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 mb-1.5">Elements verticals i horitzontals</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>Fonaments (llosa):</strong> sota terra, reparteixen el pes.<br>
+              <strong>Pilars / columnes:</strong> verticals a <em>compressió</em>.<br>
+              <strong>Bigues / jàsseres:</strong> horitzontals a <em>flexió</em> i cisallament.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
+              <i data-lucide="sliders" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 mb-1.5">Tirants i perfils</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>Tirants / tensors:</strong> cables o barres a <em>tracció</em> que donen estabilitat.<br>
+              <strong>Perfils laminats (IPN, UPN, HEB, L):</strong> permeten estalviar material i pes mantenint una gran rigidesa.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-3">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 mb-1.5">Antoni Gaudí i l'Arc Catenari</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Els arcs (fets de <em>dovelles</em>) salven grans espais. Gaudí invertia maquetes de cadenes penjades: així tot l’arc catenari treballa a <strong>compressió pura</strong> sense flexió!
+            </p>
+          </div>
+        </section>
+
+        <!-- Activitat Interactiva: Tipus d'estructures (+20 pts) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                <i data-lucide="landmark" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat d'Examen · Classifica el tipus d'estructura</h3>
+                <p class="text-xs text-slate-500">Assigna cada exemple al seu tipus d'estructura (+4 pts per cada encert)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+              ${state.b5ClassifyScore || 0} / 20 pts
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            ${STRUCT_CLASSIFY_ITEMS.map(item => {
+              const chosen = state.b5ClassifyAnswers[item.id] || '';
+              const isOk = chosen === item.answer;
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border ${isOk ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'}">
+                  <span class="font-semibold text-sm text-slate-800">${item.item}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <select onchange="updateStructClassify(${item.id}, this.value)"
+                      class="p-2 rounded-lg border text-xs sm:text-sm bg-white ${isOk ? 'border-emerald-500 font-bold text-emerald-900' : 'border-slate-300'}">
+                      <option value="">-- Tipus d'estructura --</option>
+                      ${structOpts.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                    </select>
+                    ${chosen ? (isOk
+                      ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>'
+                      : '<i data-lucide="x" class="w-5 h-5 text-rose-500"></i>') : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc5')}
+        ${renderOpenQuestionsSection('bloc5')}
+      `;
+    }
+
+    function updateStructClassify(id, val) {
+      state.b5ClassifyAnswers[id] = val;
+      let ok = 0;
+      STRUCT_CLASSIFY_ITEMS.forEach(item => {
+        if (state.b5ClassifyAnswers[item.id] === item.answer) ok++;
+      });
+      state.b5ClassifyScore = ok * 4;
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 10. PANTALLA FINAL: RESUM DE RESULTATS I CERTIFICAT
+    // =========================================================================
+    function renderResum() {
+      const { scores, total, maxTotal } = calculateScores();
+      const grade10 = ((total / maxTotal) * 10).toFixed(1);
+      const pct = Math.round((total / maxTotal) * 100);
+
+      let feedbackTitle = 'Bon inici! Continua practicant';
+      let feedbackMsg = 'Revisa els blocs on tens menys puntuació i fixa’t en les paraules clau destacades a les respostes model del solucionari.';
+      let badgeColor = 'from-amber-500 to-orange-500';
+
+      if (pct >= 85) {
+        feedbackTitle = 'Excel·lent! Domines el Tema 4 de Tecnologia';
+        feedbackMsg = 'Has demostrat un domini rigorós dels vectors de força, els 5 esforços, les propietats mecàniques, l’estabilitat i la triangulació.';
+        badgeColor = 'from-emerald-500 to-teal-600';
+      } else if (pct >= 60) {
+        feedbackTitle = 'Molt bona feina! Vas pel bon camí';
+        feedbackMsg = 'Ja domines la major part dels conceptes clau de l’examen. Repassa les preguntes obertes per arrodonir les justificacions amb tot el vocabulari tècnic.';
+        badgeColor = 'from-blue-600 to-indigo-600';
+      }
+
+      const blocInfos = [
+        { id: 'bloc1', name: 'Bloc 1 · Forces, vectors i lleis de Newton', max: 70 },
+        { id: 'bloc2', name: 'Bloc 2 · Els 5 esforços estructurals i la flexió', max: 80 },
+        { id: 'bloc3', name: 'Bloc 3 · Propietats mecàniques i bigues', max: 60 },
+        { id: 'bloc4', name: 'Bloc 4 · Estabilitat, centre de gravetat i triangulació', max: 70 },
+        { id: 'bloc5', name: 'Bloc 5 · Tipus d’estructures, elements i Gaudí', max: 60 }
+      ];
+
+      return `
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden max-w-4xl mx-auto">
+          <div class="bg-gradient-to-r ${badgeColor} p-6 sm:p-8 text-white text-center">
+            <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur mx-auto flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-9 h-9 text-white"></i>
+            </div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-white/80">Institut Pere Vives · Tecnologia 2n d'ESO</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${feedbackTitle}</h2>
+            <p class="text-sm text-white/90 max-w-xl mx-auto mt-2">${feedbackMsg}</p>
+
+            <div class="mt-6 inline-flex items-center gap-6 bg-slate-950/30 backdrop-blur px-6 py-4 rounded-2xl border border-white/20">
+              <div>
+                <div class="text-xs uppercase text-white/75 font-semibold">Puntuació Total</div>
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono-tech">${total} <span class="text-base font-normal">/ ${maxTotal}</span></div>
+              </div>
+              <div class="h-10 w-px bg-white/25"></div>
+              <div>
+                <div class="text-xs uppercase text-white/75 font-semibold">Nota Equivalent</div>
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono-tech text-amber-300">${grade10} <span class="text-base font-normal">/ 10</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Desglossament per blocs del temari</h3>
+            <div class="space-y-4">
+              ${blocInfos.map(b => {
+                const s = scores[b.id] || 0;
+                const p = Math.round((s / b.max) * 100);
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex justify-between items-center text-sm font-bold text-slate-800 mb-2">
+                      <span>${b.name}</span>
+                      <span class="font-mono-tech text-slate-900">${s} / ${b.max} pts (${p}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-500" style="width: ${p}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- BLOC D'ENVIAMENT A GOOGLE FORMS -->
+            <div class="mt-6 p-5 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-left no-print">
+              <h3 class="text-emerald-900 font-extrabold text-base sm:text-lg mb-1">Envia la teva nota a la professora</h3>
+              <p class="text-emerald-800 text-xs sm:text-sm mb-4">
+                Omple les teves dades i prem el botó per registrar la puntuació al formulari de classe.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <div>
+                  <label for="alumne-nom" class="block font-semibold text-xs text-slate-800 mb-1">Nom *</label>
+                  <input type="text" id="alumne-nom" placeholder="Ex. Laia" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                </div>
+                <div>
+                  <label for="alumne-cognoms" class="block font-semibold text-xs text-slate-800 mb-1">Cognoms *</label>
+                  <input type="text" id="alumne-cognoms" placeholder="Ex. Puig Vila" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                </div>
+                <div>
+                  <label for="alumne-grup" class="block font-semibold text-xs text-slate-800 mb-1">Grup *</label>
+                  <select id="alumne-grup" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                    <option value="">Selecciona el grup...</option>
+                    <option value="E2A">E2A (2n ESO A)</option>
+                    <option value="E2B">E2B (2n ESO B)</option>
+                    <option value="E2C">E2C (2n ESO C)</option>
+                    <option value="E2D">E2D (2n ESO D)</option>
+                    <option value="E2E">E2E (2n ESO E)</option>
+                  </select>
+                </div>
+              </div>
+
+              <p id="error-formulari" class="hidden text-rose-600 font-semibold text-xs sm:text-sm mb-3">
+                Si us plau, escriu el teu nom, cognoms i selecciona el teu grup abans d'enviar.
+              </p>
+
+              <button onclick="enviarAGoogleForm()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition inline-flex items-center gap-2">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                Enviar resultats a la professora
+              </button>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 no-print">
+              <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow flex items-center gap-2">
+                <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+                Imprimir / Desar PDF dels resultats
+              </button>
+              <button onclick="openResetModal()" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center gap-2">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                Tornar a fer el repàs des de zero
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. MODAL DE REINICI, GOOGLE FORM I ARRANJADA INICIAL
+    // =========================================================================
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      localStorage.removeItem(STORAGE_KEY);
+      closeResetModal();
+      updateHeaderScore();
+      renderNavTabs();
+      renderCurrentView();
+    }
+
+    function enviarAGoogleForm() {
+      const nom = document.getElementById('alumne-nom').value.trim();
+      const cognoms = document.getElementById('alumne-cognoms').value.trim();
+      const grup = document.getElementById('alumne-grup').value;
+      const errorMsg = document.getElementById('error-formulari');
+
+      if (!nom || !cognoms || !grup) {
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+      errorMsg.classList.add('hidden');
+
+      const { total, maxTotal } = calculateScores();
+      const notaSobre10 = ((total / maxTotal) * 10).toFixed(1).replace('.', ',');
+      const textNota = `Tema 4 Estructures · ${notaSobre10} / 10 (${total}/${maxTotal} pts)`;
+
+      // Pots substituir aquest enllaç si crees un Google Form específic per al Tema 4
+      const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfNsFY_Re81FQxXa78fgv-aSs1GwbBNA464BeR2RqsmyHRX_A/viewform";
+      const params = new URLSearchParams({
+        "usp": "pp_url",
+        "entry.89652156": nom,
+        "entry.2130038618": cognoms,
+        "entry.1809745460": grup,
+        "entry.325768076": textNota
+      });
+
+      window.open(`${baseUrl}?${params.toString()}`, '_blank');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderScore();
+      renderNavTabs();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
